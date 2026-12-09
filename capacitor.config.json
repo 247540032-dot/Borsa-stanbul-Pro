@@ -1,0 +1,9 @@
+{
+  "appId": "com.borsapro.istanbul",
+  "appName": "Borsa İstanbul Pro",
+  "webDir": "www",
+  "backgroundColor": "#060A12",
+  "android": {
+    "backgroundColor": "#060A12"
+  }
+}

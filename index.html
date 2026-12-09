@@ -1,0 +1,2478 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060A12">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Borsa Pro">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>BORSA İSTANBUL PRO — Finans & Yatırım Simülasyonu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#060A12;
+  --surface:#0D1524;
+  --glass:rgba(16, 24, 39, 0.72);
+  --glass-hi:rgba(28, 41, 64, 0.82);
+  --glass-modal:rgba(12, 18, 30, 0.92);
+  --glass-border:rgba(255, 255, 255, 0.10);
+  --glass-rim:rgba(255, 255, 255, 0.22);
+  --ink:#F3F7FF;
+  --muted:#94A3B8;
+  --line:rgba(255,255,255,0.08);
+  --accent:#10B981;
+  --accent-soft:rgba(16, 185, 129, 0.16);
+  --accent-ink:#031E12;
+  --gold:#F5B82E;
+  --gold-soft:rgba(245, 184, 46, 0.16);
+  --up:#22C55E;
+  --up-bg:rgba(34, 197, 94, 0.16);
+  --down:#EF4444;
+  --down-bg:rgba(239, 68, 68, 0.16);
+  --purple:#A855F7;
+  --purple-bg:rgba(168, 85, 247, 0.16);
+  --cyan:#0EA5E9;
+  --cyan-bg:rgba(14, 165, 233, 0.16);
+  --orb1:#064E3B;
+  --orb2:#1E3A8A;
+  --orb3:#312E81;
+  --shadow:0 14px 36px rgba(0, 0, 0, 0.48);
+  --f-display:'Bricolage Grotesque',system-ui,sans-serif;
+  --f-body:'IBM Plex Sans',system-ui,-apple-system,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+
+/* TEMA TANIMLARI */
+body[data-theme="classic"]{
+  --accent:#10B981;--accent-soft:rgba(16,185,129,0.16);--accent-ink:#022C22;
+  --orb1:#065F46;--orb2:#1E3A8A;--orb3:#1E1B4B;
+}
+body[data-theme="bloomberg"]{
+  --accent:#F97316;--accent-soft:rgba(249,115,22,0.18);--accent-ink:#1A0800;
+  --gold:#FB923C;--gold-soft:rgba(251,146,60,0.18);
+  --orb1:#7C2D12;--orb2:#431407;--orb3:#1E293B;
+}
+body[data-theme="bist"]{
+  --accent:#06B6D4;--accent-soft:rgba(6,182,212,0.18);--accent-ink:#041E24;
+  --orb1:#0E7490;--orb2:#1D4ED8;--orb3:#0F172A;
+}
+body[data-theme="royal"]{
+  --accent:#EAB308;--accent-soft:rgba(234,179,8,0.18);--accent-ink:#1C1400;
+  --gold:#FACC15;--gold-soft:rgba(250,204,21,0.18);
+  --orb1:#713F12;--orb2:#422006;--orb3:#18181B;
+}
+body[data-theme="sapphire"]{
+  --accent:#3B82F6;--accent-soft:rgba(59,130,246,0.18);--accent-ink:#FFFFFF;
+  --orb1:#1D4ED8;--orb2:#0284C7;--orb3:#312E81;
+}
+
+/* GÜNDÜZ (AYDINLIK) MODU */
+body.light-mode{
+  --bg:#F1F5F9;
+  --surface:#FFFFFF;
+  --glass:rgba(255, 255, 255, 0.85);
+  --glass-hi:rgba(248, 250, 252, 0.95);
+  --glass-modal:rgba(255, 255, 255, 0.97);
+  --glass-border:rgba(15, 23, 42, 0.10);
+  --glass-rim:rgba(255, 255, 255, 0.95);
+  --ink:#0F172A;
+  --muted:#475569;
+  --line:rgba(15, 23, 42, 0.09);
+  --up:#059669;
+  --up-bg:rgba(5, 150, 105, 0.13);
+  --down:#DC2626;
+  --down-bg:rgba(220, 38, 38, 0.12);
+  --purple:#7C3AED;
+  --purple-bg:rgba(124, 58, 237, 0.12);
+  --cyan:#0284C7;
+  --cyan-bg:rgba(2, 132, 199, 0.12);
+  --gold:#D97706;
+  --gold-soft:rgba(217, 119, 6, 0.13);
+  --shadow:0 10px 28px rgba(15, 23, 42, 0.08);
+  color-scheme:light;
+}
+body.light-mode .ambient-bg{background:radial-gradient(circle at 50% 0%, #E2E8F0 0%, #F1F5F9 80%)}
+body.light-mode .orb{opacity:0.18}
+body.light-mode .top{background:rgba(255,255,255,0.88)}
+body.light-mode input,body.light-mode select,body.light-mode textarea{background:#F8FAFC;color:#0F172A;border-color:rgba(15,23,42,0.16)}
+body.light-mode .tile{border-color:rgba(255,255,255,0.75)}
+body.light-mode .tile.flat{background:#E2E8F0 !important;color:#0F172A}
+
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);
+  padding-left:max(14px,env(safe-area-inset-left,0px));
+  padding-right:max(14px,env(safe-area-inset-right,0px));
+  padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));
+  overflow-x:hidden;
+  transition:background .3s,color .3s;
+}
+body.lock{overflow:hidden}
+[hidden]{display:none !important}
+
+/* Ambient Orbs */
+.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 50% 0%, #0D172A 0%, #05080F 80%);transform:translateZ(0)}
+.orb{position:absolute;border-radius:50%;filter:blur(48px);opacity:.38;will-change:transform;transform:translateZ(0);animation:floatOrb 24s ease-in-out infinite alternate}
+.orb-1{width:340px;height:340px;background:radial-gradient(circle,var(--orb1),transparent 70%);top:-80px;left:-60px}
+.orb-2{width:300px;height:300px;background:radial-gradient(circle,var(--orb2),transparent 70%);top:35%;right:-90px;animation-delay:-6s}
+.orb-3{width:360px;height:360px;background:radial-gradient(circle,var(--orb3),transparent 70%);bottom:-100px;left:15%;animation-delay:-12s}
+@keyframes floatOrb{0%{transform:translate(0,0) scale(1)}100%{transform:translate(22px,26px) scale(1.06)}}
+
+/* Surfaces */
+.glass,.card,.row,.box,.fx-card,.quest-card,.ach,.stat,.hrow,.news-item,.rival-row,.shop-card,.slot-card,.bank-card{
+  background:var(--glass);
+  backdrop-filter:blur(10px) saturate(135%);
+  -webkit-backdrop-filter:blur(10px) saturate(135%);
+  border:1px solid var(--glass-border);
+  border-top-color:var(--glass-rim);
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.row,.hrow,.news-item,.fx-card,.bank-card{contain:layout style}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none;transition:transform .14s,filter .14s,background .2s,border-color .2s}
+button:active{transform:scale(.97)}
+h2{font:800 12px/1 var(--f-display);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.up{color:var(--up)} .down{color:var(--down)} .gold-txt{color:var(--gold)} .purp-txt{color:var(--purple)} .cyan-txt{color:var(--cyan)} .acc-txt{color:var(--accent)}
+.app{max-width:920px;margin:0 auto}
+
+/* BAŞLANGIÇ MENÜSÜ (START MENU & 3 SAVE SLOTS) */
+.start-screen{
+  position:fixed;inset:0;z-index:100;overflow-y:auto;
+  background:radial-gradient(circle at 50% 12%, rgba(16,185,129,0.14), transparent 55%), var(--bg);
+  padding:24px 16px 40px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+}
+.start-wrap{width:100%;max-width:760px;margin:auto 0}
+.start-hero{text-align:center;margin-bottom:22px}
+.start-logo{width:64px;height:64px;margin:0 auto 10px;filter:drop-shadow(0 8px 22px rgba(14,165,233,0.35))}
+.start-hero h1{margin:0;font:800 28px/1.1 var(--f-display);letter-spacing:-.02em}
+.start-hero p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.slots-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:680px){.slots-grid{grid-template-columns:repeat(3,1fr)}}
+.slot-card{border-radius:18px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:12px;transition:transform .2s,border-color .2s}
+.slot-card:hover{transform:translateY(-2px);border-color:var(--accent)}
+.slot-head{display:flex;justify-content:space-between;align-items:center}
+.slot-num{font:800 11px var(--f-mono);letter-spacing:.08em;padding:3px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.slot-title{font:800 17px var(--f-display);margin:6px 0 2px}
+.slot-meta{font-size:12px;color:var(--muted);line-height:1.5}
+.slot-val{font:700 18px var(--f-mono);margin:8px 0 2px}
+.slot-actions{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.slot-inp{width:100%;height:38px;border-radius:10px;border:1px solid var(--glass-border);background:rgba(0,0,0,0.28);color:var(--ink);padding:0 10px;font:600 13px var(--f-body)}
+
+/* ÜST HEADER */
+.top{
+  position:sticky;top:0;z-index:20;
+  margin:0 calc(-1 * max(14px,env(safe-area-inset-left,0px)));
+  padding:10px max(14px,env(safe-area-inset-left,0px)) 0;
+  background:rgba(10,16,28,0.85);
+  backdrop-filter:blur(24px) saturate(170%);
+  -webkit-backdrop-filter:blur(24px) saturate(170%);
+  border-bottom:1px solid var(--glass-border);
+}
+.top-row,.nw-row,.sub-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font:800 14px/1 var(--f-display);letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 10px var(--up);display:inline-block;animation:pulse 1.6s ease-in-out infinite}
+.paused .live{background:var(--muted);box-shadow:none;animation:none}
+@keyframes pulse{50%{opacity:.35;transform:scale(.85)}}
+.clock{font:600 12px var(--f-mono);color:var(--muted)}
+.nw-row{margin-top:8px;align-items:flex-end}
+.nw-label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rank-badge{background:var(--purple-bg);border:1px solid rgba(168,85,247,0.3);color:var(--purple);font:700 10px var(--f-mono);padding:2px 7px;border-radius:6px}
+.slot-badge{background:var(--accent-soft);border:1px solid var(--accent);color:var(--accent);font:700 10px var(--f-mono);padding:2px 7px;border-radius:6px}
+.nw{font:800 28px/1.05 var(--f-display);letter-spacing:-.015em;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:430px){.nw{font-size:23px}}
+.ctrl{display:flex;gap:6px;align-items:center}
+.chip-btn{
+  height:36px;padding:0 11px;border-radius:11px;
+  background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);
+  font:600 12px var(--f-body);white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+}
+body.light-mode .chip-btn{background:rgba(15,23,42,0.05)}
+.sub-row{margin-top:7px;justify-content:flex-start;flex-wrap:wrap;font-size:12px;color:var(--muted);gap:6px}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font:600 11px var(--f-mono);background:rgba(255,255,255,0.06);border:1px solid var(--glass-border);color:var(--muted)}
+body.light-mode .pill{background:rgba(15,23,42,0.05)}
+.pill.up{background:var(--up-bg);border-color:rgba(34,197,94,0.3);color:var(--up)}
+.pill.down{background:var(--down-bg);border-color:rgba(239,68,68,0.3);color:var(--down)}
+.pill.gold{background:var(--gold-soft);border-color:rgba(245,184,46,0.3);color:var(--gold)}
+.pill.purp{background:var(--purple-bg);border-color:rgba(168,85,247,0.3);color:var(--purple)}
+.pill.cyan{background:var(--cyan-bg);border-color:rgba(14,165,233,0.3);color:var(--cyan)}
+
+.goal-row{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:11px;color:var(--muted)}
+.goal{flex:1;height:6px;border-radius:99px;background:rgba(128,128,128,0.18);overflow:hidden}
+.goal i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px;transition:width .5s}
+.ticker{margin:9px 0 0;overflow:hidden;white-space:nowrap;border-top:1px solid var(--line);padding:7px 0;font-size:12px;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
+.ticker-track{display:inline-flex;animation:tape 58s linear infinite}
+.tk{padding-right:34px}
+.tk b{margin-right:6px;font-family:var(--f-mono);color:var(--accent)}
+@keyframes tape{to{transform:translateX(-50%)}}
+
+/* BUTONLAR & KARTLAR */
+.card{border-radius:16px;padding:14px}
+.btn{
+  height:40px;border-radius:12px;font-weight:600;padding:0 15px;font-size:13px;
+  background:rgba(255,255,255,0.08);color:var(--ink);
+  border:1px solid var(--glass-border);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+body.light-mode .btn{background:rgba(15,23,42,0.06)}
+.btn.acc{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.gold{background:linear-gradient(135deg,#F5B82E,#D97706);color:#140D00;border-color:#FDE047;font-weight:700}
+.btn.purp{background:linear-gradient(135deg,#A855F7,#6D28D9);color:#FFFFFF;border-color:#D8B4FE;font-weight:700}
+.btn.danger{background:linear-gradient(135deg,#EF4444,#B91C1C);border-color:#FCA5A5;color:#fff}
+.btn:disabled{opacity:.42;pointer-events:none}
+
+.idxs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.idxs button{padding:10px;text-align:left;display:flex;flex-direction:column;gap:3px;align-items:flex-start}
+.idxs b{font:800 16px var(--f-display)}
+.idxs button[aria-pressed="true"]{border:1.5px solid var(--accent);box-shadow:0 0 18px var(--accent-soft)}
+#idxChart{width:100%;height:70px;display:block}
+
+.filters,.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{
+  height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid var(--glass-border);
+  background:rgba(255,255,255,0.05);
+  font-size:12px;font-weight:500;display:inline-flex;align-items:center;gap:5px;
+}
+body.light-mode .chip{background:rgba(15,23,42,0.05)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
+
+/* HİSSE LİSTESİ & LOGOLAR */
+.list{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.row{display:grid;grid-template-columns:38px minmax(0,1fr) 64px 94px;align-items:center;gap:10px;width:100%;text-align:left;border-radius:14px;padding:10px 12px}
+.row *,.hrow *{pointer-events:none}
+.st-logo{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,0.22)}
+.st-logo svg{width:100%;height:100%;display:block}
+.st-logo.lg{width:48px;height:48px;border-radius:14px}
+.r-id{min-width:0;display:flex;flex-direction:column;gap:2px}
+.r-top{display:flex;align-items:center;gap:6px}
+.r-top b{font:700 15px var(--f-mono);letter-spacing:.02em}
+.r-name{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bdg{font:700 10px var(--f-mono);font-style:normal;padding:1px 6px;border-radius:5px}
+.bdg.up{background:var(--up-bg);color:var(--up)} .bdg.down{background:var(--down-bg);color:var(--down)} .bdg.cyan{background:var(--cyan-bg);color:var(--cyan)}
+.spark polyline{fill:none;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.spark.up polyline{stroke:var(--up)} .spark.down polyline{stroke:var(--down)}
+.r-px{display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.r-px .px{font-size:15px;font-weight:600}
+.r-px .chg{font-size:12px}
+#q{width:100%;height:42px;border-radius:13px;border:1px solid var(--glass-border);background:rgba(12,18,30,0.65);color:var(--ink);padding:0 14px;font:500 14px var(--f-body)}
+
+/* TREEMAP */
+#map{position:relative;width:100%;background:rgba(12,18,30,0.55);border:1px solid var(--glass-border);border-radius:14px;overflow:hidden}
+body.light-mode #map{background:#E2E8F0}
+.sec{position:absolute;font:600 10px/15px var(--f-body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px;color:var(--muted);pointer-events:none}
+.tile{position:absolute;border:1px solid rgba(5,8,15,0.45);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;line-height:1.15;text-align:center;border-radius:5px}
+.tile b,.tile span{pointer-events:none}
+.tile b{font-weight:700;font-family:var(--f-mono)} .tile span{font-family:var(--f-mono)}
+.tile.flat{color:#111}
+.tile.held{box-shadow:inset 0 0 0 2px #FDE047}
+
+/* DÖVİZ, MADEN & KRİPTO KARTLARI */
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:10px}
+.fx-card{border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.fx-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fx-id-wrap{display:flex;align-items:center;gap:10px}
+.fx-icon{width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center}
+.fx-icon svg{width:40px;height:40px;display:block}
+.fx-code{font:800 16px var(--f-display);display:flex;align-items:center;gap:6px}
+.fx-name{font-size:12px;color:var(--muted)}
+.fx-px{font:700 17px var(--f-mono);text-align:right}
+.fx-subpx{font:500 11px var(--f-mono);color:var(--muted);text-align:right}
+
+/* TÜRK BANKALARI MEVDUAT & KÂR PAYI KARTLARI */
+.bank-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px;margin-bottom:14px}
+.bank-card{border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:7px}
+.bank-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bank-tag{font:700 10px var(--f-mono);padding:2px 6px;border-radius:5px}
+.bank-tag.mev{background:var(--cyan-bg);color:var(--cyan)}
+.bank-tag.kat{background:var(--up-bg);color:var(--up)}
+.day-presets{display:flex;gap:5px;flex-wrap:wrap;margin:4px 0}
+.dep-active{border-left:3px solid var(--accent);padding-left:10px;margin-bottom:8px}
+
+/* KUTULAR & BANKA & FONLAR */
+.box{border-radius:14px;padding:13px;margin-bottom:8px;font-size:13px}
+.line{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:3px 0}
+.line b{font:600 13px var(--f-mono);text-align:right}
+.bar{height:7px;border-radius:99px;background:rgba(128,128,128,0.18);overflow:hidden;margin:3px 0 8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));border-radius:99px}
+.fld{display:flex;gap:8px;align-items:center;margin:8px 0;font-size:13px}
+.fld input{flex:1;min-width:0;height:40px;border-radius:11px;border:1px solid var(--glass-border);background:rgba(5,8,15,0.55);color:var(--ink);padding:0 11px;font:600 14px var(--f-mono)}
+.mini{height:30px;padding:0 10px;border-radius:8px;border:1px solid var(--glass-border);background:rgba(255,255,255,0.07);font-weight:600;font-size:12px}
+body.light-mode .mini{background:rgba(15,23,42,0.06)}
+.grp{font:700 12px var(--f-display);letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin:14px 2px 6px;display:flex;justify-content:space-between;align-items:center}
+
+/* KRİSTAL KÜRE & KRİSTAL PARA ÖDÜLÜ */
+.crystal-hub{
+  background:radial-gradient(circle at 50% 0%, rgba(168,85,247,0.22), rgba(14,165,233,0.08) 65%, transparent 100%), var(--glass);
+  border:1px solid rgba(168,85,247,0.38);
+  border-top-color:rgba(216,180,254,0.65);
+  border-radius:20px;padding:18px 16px;margin-bottom:12px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;
+  box-shadow:0 16px 40px rgba(88,28,135,0.28);
+}
+.orb-btn{
+  width:136px;height:136px;border-radius:50%;position:relative;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 30%, #F5D0FE 0%, #C084FC 28%, #7E22CE 68%, #2E1065 100%);
+  box-shadow:0 0 32px rgba(168,85,247,0.65), inset 0 -10px 22px rgba(15,23,42,0.7), inset 0 6px 14px rgba(255,255,255,0.65);
+  transition:transform .16s cubic-bezier(.34,1.56,.64,1), box-shadow .25s;
+  animation:orbPulse 3.4s ease-in-out infinite alternate;
+}
+.orb-btn:hover{transform:scale(1.04);box-shadow:0 0 44px rgba(192,132,252,0.85), inset 0 -10px 22px rgba(15,23,42,0.7), inset 0 6px 14px rgba(255,255,255,0.75)}
+.orb-btn:active{transform:scale(0.92)}
+.orb-btn.spin{animation:orbBurst .45s ease-out}
+@keyframes orbPulse{
+  0%{box-shadow:0 0 24px rgba(168,85,247,0.55), inset 0 -10px 22px rgba(15,23,42,0.7), inset 0 6px 14px rgba(255,255,255,0.6)}
+  100%{box-shadow:0 0 42px rgba(56,189,248,0.75), inset 0 -10px 22px rgba(15,23,42,0.7), inset 0 6px 14px rgba(255,255,255,0.75)}
+}
+@keyframes orbBurst{
+  0%{transform:scale(0.88) rotate(-8deg);filter:brightness(1.4)}
+  60%{transform:scale(1.08) rotate(5deg);filter:brightness(1.25)}
+  100%{transform:scale(1) rotate(0deg);filter:brightness(1)}
+}
+.orb-ring{
+  position:absolute;inset:-8px;border-radius:50%;
+  border:1.5px dashed rgba(216,180,254,0.45);
+  animation:spinSlow 18s linear infinite;pointer-events:none;
+}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+.orb-result{
+  width:100%;background:rgba(10,15,28,0.55);border:1px solid rgba(168,85,247,0.28);
+  border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.45;
+}
+body.light-mode .orb-result{background:rgba(255,255,255,0.75)}
+.crystal-bar-wrap{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg, rgba(168,85,247,0.16), rgba(14,165,233,0.14));
+  border:1px solid rgba(168,85,247,0.35);border-radius:14px;padding:11px 13px;margin-bottom:10px;
+}
+
+/* KARİYER, VIP, KRİSTAL KÜRE, CANLI FON YÖNETİCİLERİ & BAŞARIMLAR SEKMESİ */
+.sub-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0;background:rgba(128,128,128,0.12);padding:4px;border-radius:14px}
+.sub-tabs button{height:38px;border-radius:10px;font:700 11px var(--f-body);color:var(--muted);padding:0 3px}
+.sub-tabs button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);box-shadow:0 3px 12px var(--accent-soft)}
+.rival-row{border-radius:14px;padding:11px 13px;margin-bottom:7px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rival-row.me{border:1.5px solid var(--accent);background:var(--accent-soft)}
+.rival-rank{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font:800 13px var(--f-mono);background:rgba(128,128,128,0.18);flex:none}
+.rival-row.me .rival-rank{background:var(--accent);color:var(--accent-ink)}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}
+.shop-card{border-radius:16px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.shop-card.owned{border-color:var(--up);background:var(--up-bg)}
+.shop-cat{font:700 10px var(--f-mono);padding:2px 6px;border-radius:5px;background:var(--cyan-bg);color:var(--cyan);display:inline-block;margin-bottom:4px}
+.ach-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:8px}
+.ach{border-radius:14px;padding:11px;opacity:.52}
+.ach.unlocked{opacity:1;border-color:var(--gold);box-shadow:0 6px 18px var(--gold-soft)}
+.ach b{display:block;font:700 13px var(--f-display);margin-bottom:3px}
+.ach small{font-size:11px;color:var(--muted);line-height:1.35;display:block}
+
+/* PORTFÖY */
+#pfChart{width:100%;height:175px;display:block}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0}
+.stat{border-radius:14px;padding:11px 13px}
+.stat dt{font-size:12px;color:var(--muted)} .stat dd{margin:2px 0 0;font:600 15px var(--f-mono)}
+.hrow{display:block;width:100%;text-align:left;border-radius:14px;padding:11px 13px;margin-bottom:7px}
+.hrow b{font:600 15px var(--f-mono)} .hrow small{display:block;font-size:12px;color:var(--muted);font-family:var(--f-body)}
+.hrow .grid{display:grid;grid-template-columns:1fr 1fr;column-gap:16px;margin-top:6px;padding-top:6px;border-top:1px solid var(--line)}
+.empty{padding:18px 14px;text-align:center;color:var(--muted);border:1px dashed var(--glass-border);border-radius:14px;font-size:13px}
+
+/* HABERLER */
+.news-item{border-radius:14px;padding:13px;margin-bottom:8px}
+.news-meta{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-bottom:5px;flex-wrap:wrap}
+.tag{font:700 10px var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:5px;background:rgba(128,128,128,0.16);color:var(--muted)}
+.tag.gov{background:var(--gold-soft);color:var(--gold)} .tag.in{background:var(--up-bg);color:var(--up)} .tag.out{background:var(--down-bg);color:var(--down)} .tag.crypto{background:var(--cyan-bg);color:var(--cyan)} .tag.rival{background:var(--purple-bg);color:var(--purple)}
+.news-item h4{margin:0 0 4px;font-size:15px;line-height:1.35}
+.news-item .body{color:var(--muted);font-size:13px;margin:0 0 8px}
+.facts{display:flex;flex-wrap:wrap;gap:6px;font:500 11px var(--f-mono)}
+.facts span{background:rgba(128,128,128,0.12);border-radius:6px;padding:2px 7px}
+.news-item .go{margin-top:8px;font:600 12px var(--f-mono);color:var(--accent);padding:4px 0}
+
+/* ALT NAVİGASYON (6 SEKME: PİYASA, DÖVİZ/MADEN, FONLAR, PORTFÖY, HABERLER, KARİYER & VIP) */
+.nav{
+  position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:25;
+  max-width:904px;margin:0 auto;
+  background:linear-gradient(180deg, rgba(255,255,255,0.11) 0%, rgba(12,18,30,0.58) 100%);
+  backdrop-filter:blur(32px) saturate(210%) brightness(1.08);
+  -webkit-backdrop-filter:blur(32px) saturate(210%) brightness(1.08);
+  border:1px solid rgba(255,255,255,0.18);
+  border-top-color:rgba(255,255,255,0.38);
+  border-radius:24px;padding:5px;
+  box-shadow:0 16px 40px rgba(0,0,0,0.52), inset 0 1px 1px rgba(255,255,255,0.28), inset 0 -1px 2px rgba(0,0,0,0.35);
+  overflow:hidden;
+}
+.nav::before{
+  content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(120% 80% at 50% -20%, rgba(255,255,255,0.22), transparent 65%);
+}
+body.light-mode .nav{
+  background:linear-gradient(180deg, rgba(255,255,255,0.72) 0%, rgba(241,245,249,0.58) 100%);
+  border:1px solid rgba(15,23,42,0.12);
+  border-top-color:rgba(255,255,255,0.95);
+  box-shadow:0 14px 34px rgba(15,23,42,0.14), inset 0 1px 1px rgba(255,255,255,0.95);
+}
+.nav-in{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;position:relative;z-index:1}
+.nav-capsule{
+  position:absolute;top:0;bottom:0;left:0;width:calc((100% - 15px) / 6);
+  border-radius:17px;pointer-events:none;z-index:0;
+  background:linear-gradient(145deg, rgba(255,255,255,0.22) 0%, var(--accent-soft) 55%, rgba(255,255,255,0.06) 100%);
+  border:1px solid rgba(255,255,255,0.35);
+  border-top-color:rgba(255,255,255,0.62);
+  box-shadow:0 6px 18px rgba(0,0,0,0.28), inset 0 1px 2px rgba(255,255,255,0.45);
+  transition:transform .36s cubic-bezier(.22,1.15,.36,1), background .25s;
+  will-change:transform;
+}
+body.light-mode .nav-capsule{
+  background:linear-gradient(145deg, rgba(255,255,255,0.92) 0%, var(--accent-soft) 100%);
+  border:1px solid var(--accent);
+  box-shadow:0 6px 16px rgba(15,23,42,0.12), inset 0 1px 1px #fff;
+}
+.nav button{
+  height:52px;border-radius:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:10px;font-weight:600;color:var(--muted);position:relative;padding:0 2px;z-index:1;
+  transition:color .22s, transform .18s;
+}
+.nav button[aria-current="page"]{color:var(--accent);font-weight:700;text-shadow:0 0 14px var(--accent-soft)}
+.nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:3px;right:calc(50% - 16px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--gold);color:#1a1200;font:700 10px/16px var(--f-mono);text-align:center}
+
+/* TOASTS */
+.toasts{position:fixed;z-index:70;top:12px;left:12px;right:12px;display:flex;flex-direction:column;gap:7px;max-width:540px;margin:0 auto;pointer-events:none}
+.toast{pointer-events:auto;background:var(--glass-modal);backdrop-filter:blur(20px);border:1px solid var(--glass-border);border-radius:14px;padding:10px 14px;font-size:13px;box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;justify-content:space-between;align-items:center;gap:8px;animation:tin .2s ease-out}
+.toast.good{border-color:var(--up)} .toast.bad{border-color:var(--down)} .toast.warn{border-color:var(--gold)}
+@keyframes tin{from{opacity:0;transform:translateY(-10px)}}
+
+/* SHEET & MODALS */
+.sheet,.modal-wrap{position:fixed;inset:0;z-index:50}
+.modal-wrap{z-index:65;display:flex;align-items:center;justify-content:center;padding:16px}
+.sheet-back,.modal-back{position:absolute;inset:0;background:rgba(3,6,12,.68);backdrop-filter:blur(8px)}
+.sheet-panel{
+  position:absolute;left:0;right:0;bottom:0;margin:0 auto;max-width:860px;max-height:94dvh;overflow-y:auto;
+  background:var(--glass-modal);backdrop-filter:blur(30px);
+  border-top:1px solid var(--glass-rim);border-radius:24px 24px 0 0;
+  padding:18px 16px calc(24px + env(safe-area-inset-bottom,0px));
+  animation:sup .22s ease-out;
+}
+@keyframes sup{from{transform:translateY(40px);opacity:.4}}
+.modal-box{
+  position:relative;width:100%;max-width:480px;max-height:90dvh;overflow-y:auto;
+  border-radius:22px;padding:20px;background:var(--glass-modal);
+  border:1px solid var(--glass-border);box-shadow:0 24px 60px rgba(0,0,0,0.65);
+}
+.sh-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sh-title-group{display:flex;align-items:center;gap:12px;min-width:0}
+.sh-id{font:800 21px var(--f-display);display:flex;align-items:center;gap:8px}
+.sh-name{font-size:13px;color:var(--muted)}
+.icon-btn{width:36px;height:36px;border-radius:11px;background:rgba(128,128,128,0.14);border:1px solid var(--glass-border);display:grid;place-items:center;flex:none}
+.sh-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0}
+.sh-price .big{font:800 30px/1 var(--f-display)}
+#shChart{width:100%;height:155px;display:block;margin-top:8px}
+.sh-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+.sh-stats div{background:rgba(128,128,128,0.09);border-radius:10px;padding:8px 10px}
+.sh-stats dt{font-size:11px;color:var(--muted)} .sh-stats dd{margin:2px 0 0;font:600 13px var(--f-mono)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:rgba(128,128,128,0.12);border-radius:12px;padding:4px}
+.seg button{height:38px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.seg button[data-mode="buy"][aria-pressed="true"]{color:var(--up)}
+.seg button[data-mode="sell"][aria-pressed="true"]{color:var(--down)}
+.qty-row{display:grid;grid-template-columns:46px 1fr 46px;gap:8px;margin:10px 0 8px}
+.qty-row button{height:44px;border-radius:12px;background:rgba(128,128,128,0.14);font:700 20px var(--f-mono)}
+.qty-row input{height:44px;border-radius:12px;border:1px solid var(--glass-border);background:rgba(128,128,128,0.08);color:var(--ink);text-align:center;font:700 18px var(--f-mono);width:100%}
+.go-btn{width:100%;height:48px;border-radius:14px;font:700 15px var(--f-body);margin-top:8px}
+.go-btn.buy{background:var(--up);color:#031E10}
+.go-btn.sell{background:var(--down);color:#fff}
+
+/* AYARLAR TEMA & GECE/GÜNDÜZ SEÇİCİ */
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.switch{position:relative;width:48px;height:28px;border-radius:999px;flex:none;background:rgba(128,128,128,0.28);transition:background .25s}
+.switch::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,0.3);transition:transform .25s}
+.switch[aria-checked="true"]{background:var(--accent)}
+.switch[aria-checked="true"]::after{transform:translateX(20px)}
+.theme-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:8px}
+.theme-btn{padding:9px 10px;border-radius:11px;border:1.5px solid var(--glass-border);display:flex;align-items:center;gap:8px;font:600 12px var(--f-body);text-align:left}
+.theme-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.theme-dot{width:16px;height:16px;border-radius:50%;flex:none}
+.bk-text{width:100%;border-radius:11px;border:1px solid var(--glass-border);background:rgba(5,8,15,0.55);color:var(--ink);padding:8px 10px;font:500 11px var(--f-mono);resize:vertical;min-height:70px}
+</style>
+</head>
+<body data-theme="classic">
+<div class="ambient-bg" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- 1. BAŞLANGIÇ MENÜSÜ VE 3 KAYIT BÖLÜMÜ -->
+<div class="start-screen" id="startScreen">
+  <div class="start-wrap">
+    <div class="start-hero">
+      <svg class="start-logo" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="stG1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0EA5E9"/><stop offset="100%" stop-color="#10B981"/></linearGradient>
+        </defs>
+        <rect x="4" y="4" width="56" height="56" rx="16" fill="#0D172A" stroke="url(#stG1)" stroke-width="2.5"/>
+        <path d="M16 42L26 30L34 36L48 20" fill="none" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="48" cy="20" r="4" fill="#F5B82E"/>
+      </svg>
+      <h1>BORSA İSTANBUL PRO</h1>
+      <p>Gerçekçi BIST, Döviz, Kıymetli Maden, Kripto, TEFAS Fonları &amp; Kristal Küre Simülasyonu</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font:800 12px var(--f-display);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Kayıt Bölümleri (3 Bağımsız Profil)</b>
+      <button type="button" class="chip-btn" id="btnStartSettings">⚙️ Tema &amp; Görünüm</button>
+    </div>
+    <div class="slots-grid" id="slotsGrid"></div>
+  </div>
+</div>
+
+<!-- ANA OYUN ARAYÜZÜ -->
+<div class="app" id="app" hidden>
+  <header class="top" id="top">
+    <div class="top-row">
+      <span class="brand">
+        <svg width="24" height="24" viewBox="0 0 36 36" aria-hidden="true">
+          <circle cx="18" cy="18" r="17" fill="#0E2847" stroke="#06B6D4" stroke-width="1.2"/>
+          <path d="M11 23L16 16L21 20L26 12" fill="none" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        BORSA İSTANBUL <i class="live"></i>
+      </span>
+      <div style="display:flex;align-items:center;gap:6px">
+        <span class="clock" id="clock">Gün 1 · 10:00</span>
+        <button class="chip-btn" id="btnSettings" type="button" aria-label="Ayarlar">⚙️ Ayarlar</button>
+      </div>
+    </div>
+    <div class="nw-row">
+      <div>
+        <div class="nw-label">Toplam Net Varlık <span class="slot-badge" id="slotBadge">SLOT 1</span> <span class="rank-badge" id="rankBadge">ACEMİ YATIRIMCI</span></div>
+        <div class="nw" id="nw">1.000.000,00 ₺</div>
+      </div>
+      <div class="ctrl">
+        <button class="chip-btn" id="btnPause" type="button">❚❚</button>
+        <button class="chip-btn" id="btnSpeed" type="button">1×</button>
+      </div>
+    </div>
+    <div class="sub-row">
+      <span class="pill" id="nwChg">Bugün +0,00%</span>
+      <span class="pill purp" id="crystalPill">💎 5 Kristal</span>
+      <span class="pill gold" id="ratePill">TCMB Faiz %47,50</span>
+      <span id="cash">Nakit 1.000.000 ₺</span>
+    </div>
+    <div class="goal-row">
+      <div class="goal"><i id="goalBar"></i></div>
+      <span id="goalTxt">Hedef 100.000.000 ₺ · %1</span>
+    </div>
+    <div class="ticker">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. PİYASA (BIST) SEKMESİ -->
+    <section id="pane-market">
+      <div class="idxs" id="idxs">
+        <button type="button" class="card" data-ix="15" aria-pressed="true"><small>BIST 15</small><b id="v15"></b><span class="pill" id="c15"></span></button>
+        <button type="button" class="card" data-ix="25" aria-pressed="false"><small>BIST 25</small><b id="v25"></b><span class="pill" id="c25"></span></button>
+        <button type="button" class="card" data-ix="35" aria-pressed="false"><small>BIST TÜM (35)</small><b id="v35"></b><span class="pill" id="c35"></span></button>
+      </div>
+      <div class="card" style="margin-top:8px"><canvas id="idxChart"></canvas></div>
+
+      <h2>Piyasa Isı Haritası <span id="mapN"></span></h2>
+      <div id="map"></div>
+
+      <h2 id="listH">Borsa İstanbul Hisseleri (35 Şirket)</h2>
+      <input id="q" type="search" placeholder="Hisse kodu, şirket adı veya sektör ara (ör. THYAO, Banka)..." autocomplete="off">
+      <div class="filters" id="sorts" style="margin-top:8px">
+        <button type="button" class="chip" data-s="az" aria-pressed="true">A–Z</button>
+        <button type="button" class="chip" data-s="up" aria-pressed="false">▲ En Çok Artanlar</button>
+        <button type="button" class="chip" data-s="down" aria-pressed="false">▼ En Çok Düşenler</button>
+      </div>
+      <div class="list" id="list"></div>
+    </section>
+
+    <!-- 2. DÖVİZ, MADENLER & KRİPTO SEKMESİ -->
+    <section id="pane-fx" hidden>
+      <h2>Döviz, Kıymetli Madenler &amp; Kripto Varlıklar</h2>
+      <div class="box" id="fxSum"></div>
+      <div class="grp"><span>Döviz &amp; Kıymetli Madenler (TCMB &amp; Kapalıçarşı)</span></div>
+      <div class="fx-grid" id="fxList"></div>
+      <div class="grp"><span>Kripto Paralar (7/24 Küresel Piyasa)</span></div>
+      <div class="fx-grid" id="cryptoList"></div>
+    </section>
+
+    <!-- 3. YATIRIM FONLARI, MEVDUAT FAİZİ & KÂR PAYI SEKMESİ -->
+    <section id="pane-funds" hidden>
+      <h2>Vadeli Mevduat Faizi &amp; Katılım Kâr Payı (1–32 Gün)</h2>
+      <div class="box" id="depositSum"></div>
+      <div id="activeDeposits"></div>
+      <div class="grp"><span>Türk Bankaları — Vadeli Mevduat &amp; Katılım Hesapları</span></div>
+      <div class="bank-grid" id="bankList"></div>
+
+      <h2>Gerçek Hayattaki TEFAS Yatırım Fonları</h2>
+      <div class="box" id="fundSum"></div>
+      <div id="fundList"></div>
+    </section>
+
+    <!-- 4. PORTFÖY SEKMESİ -->
+    <section id="pane-pf" hidden>
+      <h2>Portföy Performans Grafiği</h2>
+      <div class="card"><canvas id="pfChart"></canvas></div>
+      <dl class="stats">
+        <div class="stat"><dt>Toplam Net Kâr/Zarar</dt><dd id="stPL">0,00 ₺</dd></div>
+        <div class="stat"><dt>Gerçekleşen Kâr/Zarar</dt><dd id="stReal">0,00 ₺</dd></div>
+        <div class="stat"><dt>Ödenen Komisyon &amp; Stopaj</dt><dd id="stFee">0,00 ₺</dd></div>
+        <div class="stat"><dt>Toplam İşlem</dt><dd id="stTr">0</dd></div>
+      </dl>
+
+      <h2>Varlık Dağılımı</h2>
+      <div class="box" id="alloc"></div>
+
+      <h2>Hisse Senedi Portföyüm</h2>
+      <div id="hold"></div>
+
+      <h2>Son İşlem Geçmişi</h2>
+      <div id="log"></div>
+    </section>
+
+    <!-- 5. HABERLER SEKMESİ -->
+    <section id="pane-news" hidden>
+      <h2>Küresel Ekonomi &amp; Borsa Haber Akışı</h2>
+      <div class="filters" id="filters" style="margin-bottom:10px">
+        <button type="button" class="chip" data-f="all" aria-pressed="true">Tümü</button>
+        <button type="button" class="chip" data-f="macro" aria-pressed="false">TCMB &amp; Makro</button>
+        <button type="button" class="chip" data-f="world" aria-pressed="false">Dünya &amp; FED</button>
+        <button type="button" class="chip" data-f="co" aria-pressed="false">Şirket &amp; Sektör</button>
+        <button type="button" class="chip" data-f="crypto" aria-pressed="false">Kripto &amp; Emtia</button>
+      </div>
+      <div id="news"></div>
+    </section>
+
+    <!-- 6. KARİYER, VIP TERMİNAL, KRİSTAL KÜRE, FON YÖNETİCİLERİ & BAŞARIMLAR -->
+    <section id="pane-career" hidden>
+      <h2>Kristal Küre, VIP Terminal, Fon Yöneticileri &amp; Başarımlar</h2>
+      <div class="sub-tabs" id="careerSubTabs">
+        <button type="button" data-ctab="crystal" aria-pressed="true">🔮 Kristal Küre</button>
+        <button type="button" data-ctab="managers" aria-pressed="false">🎙️ Yöneticiler</button>
+        <button type="button" data-ctab="vip" aria-pressed="false">💎 VIP Terminal</button>
+        <button type="button" data-ctab="lifestyle" aria-pressed="false">🏙️ Yaşam Tarzı</button>
+        <button type="button" data-ctab="ach" aria-pressed="false">🏆 Başarımlar</button>
+      </div>
+      <div id="careerBody"></div>
+    </section>
+  </main>
+</div>
+
+<!-- ALT MENÜ -->
+<nav class="nav" id="bottomNav" hidden aria-label="Ana Sekmeler">
+  <div class="nav-in" id="navIn">
+    <div class="nav-capsule" id="navCapsule" aria-hidden="true"></div>
+    <button type="button" data-tab="market" aria-current="page">
+      <svg viewBox="0 0 24 24"><path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/></svg>Piyasa
+    </button>
+    <button type="button" data-tab="fx">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M14.5 9.5a2.5 2.5 0 00-5 0c0 2.5 5 2.5 5 5a2.5 2.5 0 01-5 0M12 6v12"/></svg>Döviz/Maden
+    </button>
+    <button type="button" data-tab="funds">
+      <svg viewBox="0 0 24 24"><path d="M3 10l9-6 9 6"/><path d="M4 10h16v9H4z"/><path d="M8 14v3M12 14v3M16 14v3"/></svg>Fonlar
+    </button>
+    <button type="button" data-tab="pf">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>Portföy
+    </button>
+    <button type="button" data-tab="news">
+      <svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M9 9h6M9 13h6"/></svg>Haberler
+      <span class="badge" id="badge" hidden>0</span>
+    </button>
+    <button type="button" data-tab="career">
+      <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Küre &amp; VIP
+    </button>
+  </div>
+</nav>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- AYARLAR PENCERESİ -->
+<div class="modal-wrap" id="settingsModal" hidden>
+  <div class="modal-back" id="settingsBack"></div>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font:800 18px var(--f-display)" id="setTitle">⚙️ Ayarlar &amp; Görünüm</div>
+      <button class="icon-btn" id="settingsClose" type="button">✕</button>
+    </div>
+
+    <div class="set-row">
+      <div>
+        <b style="display:block;font-size:14px">☀️ Gündüz / 🌙 Gece Modu</b>
+        <small style="color:var(--muted);font-size:12px">Aydınlık veya karanlık arayüz arasında geçiş yap</small>
+      </div>
+      <button type="button" class="switch" id="swLightMode" role="switch" aria-checked="false"></button>
+    </div>
+
+    <div class="set-row" style="flex-direction:column;align-items:stretch">
+      <div>
+        <b style="display:block;font-size:14px">🎨 Arayüz Temaları</b>
+        <small style="color:var(--muted);font-size:12px">Tercih ettiğin finans terminali renk paletini seç</small>
+      </div>
+      <div class="theme-grid" id="themeGrid">
+        <button type="button" class="theme-btn" data-th="classic" aria-pressed="true"><i class="theme-dot" style="background:#10B981"></i>Klasik Finans</button>
+        <button type="button" class="theme-btn" data-th="bloomberg" aria-pressed="false"><i class="theme-dot" style="background:#F97316"></i>Bloomberg Amber</button>
+        <button type="button" class="theme-btn" data-th="bist" aria-pressed="false"><i class="theme-dot" style="background:#06B6D4"></i>Borsa İstanbul</button>
+        <button type="button" class="theme-btn" data-th="royal" aria-pressed="false"><i class="theme-dot" style="background:#EAB308"></i>Kraliyet Altını</button>
+        <button type="button" class="theme-btn" data-th="sapphire" aria-pressed="false"><i class="theme-dot" style="background:#3B82F6"></i>Safir Kurumsal</button>
+      </div>
+    </div>
+
+    <div class="set-row">
+      <div>
+        <b style="display:block;font-size:14px">🔊 Ses Efektleri</b>
+        <small style="color:var(--muted);font-size:12px">İşlem, kristal ödül ve bildirim sesleri</small>
+      </div>
+      <button type="button" class="switch" id="swSound" role="switch" aria-checked="true"></button>
+    </div>
+
+    <div class="set-row" style="flex-direction:column;align-items:stretch">
+      <b style="display:block;font-size:14px;margin-bottom:6px">⏱️ Simülasyon Hızı</b>
+      <div class="filters" id="setSpeedBtns">
+        <button type="button" class="chip" data-sp="0">Duraklat</button>
+        <button type="button" class="chip" data-sp="1">1× Normal</button>
+        <button type="button" class="chip" data-sp="2">2× Hızlı</button>
+        <button type="button" class="chip" data-sp="5">5× Çok Hızlı</button>
+      </div>
+    </div>
+
+    <div class="set-row" style="flex-direction:column;align-items:stretch">
+      <div>
+        <b style="display:block;font-size:14px">💾 Yedekle / Geri Yükle</b>
+        <small style="color:var(--muted);font-size:12px">Kaydını metin olarak dışa aktar, sakla; gerekirse bir slota geri yükle</small>
+      </div>
+      <select id="bkSlot" class="slot-inp" style="margin-top:8px">
+        <option value="1">Kayıt Bölümü 1</option><option value="2">Kayıt Bölümü 2</option><option value="3">Kayıt Bölümü 3</option>
+      </select>
+      <textarea id="bkText" class="bk-text" rows="3" placeholder="Dışa aktarılan yedek burada görünür. İçe aktarmak için yedek metnini buraya yapıştır." style="margin-top:8px"></textarea>
+      <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+        <button type="button" class="btn" id="bkExport" style="flex:1">Dışa Aktar</button>
+        <button type="button" class="btn" id="bkCopy" style="flex:1">Kopyala</button>
+        <button type="button" class="btn acc" id="bkImport" style="flex:1">İçe Aktar</button>
+      </div>
+    </div>
+
+    <div id="inGameSlotActions" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn acc" id="btnManualSave" type="button" style="flex:1">💾 Oyunu Kaydet</button>
+      <button class="btn" id="btnBackToMenu" type="button" style="flex:1">🏠 Kayıt Slotları / Menü</button>
+    </div>
+  </div>
+</div>
+
+<!-- HİSSE DETAY & İŞLEM PENCERESİ -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-back" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true">
+    <div class="sh-head">
+      <div class="sh-title-group">
+        <div class="st-logo lg" id="shLogo"></div>
+        <div>
+          <div class="sh-id" id="shId"></div>
+          <div class="sh-name" id="shName"></div>
+        </div>
+      </div>
+      <button class="icon-btn" type="button" data-close aria-label="Kapat">✕</button>
+    </div>
+    <div class="sh-price">
+      <span class="big" id="shPrice"></span>
+      <span class="pill" id="shChg"></span>
+      <span class="pill cyan" id="shTarget"></span>
+    </div>
+    <canvas id="shChart"></canvas>
+    <dl class="sh-stats">
+      <div><dt>Açılış</dt><dd id="shOpen"></dd></div>
+      <div><dt>Önceki Kapanış</dt><dd id="shRef"></dd></div>
+      <div><dt>F/K Oranı</dt><dd id="shFK"></dd></div>
+      <div><dt>Gün En Düşük</dt><dd id="shLo"></dd></div>
+      <div><dt>Gün En Yüksek</dt><dd id="shHi"></dd></div>
+      <div><dt>Kullanılabilir Nakit</dt><dd id="shCash"></dd></div>
+    </dl>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px" id="shPos"></div>
+
+    <div class="seg" id="shMode">
+      <button type="button" data-mode="buy" aria-pressed="true">Hisse Al</button>
+      <button type="button" data-mode="sell" aria-pressed="false">Hisse Sat</button>
+    </div>
+    <label class="fld"><span>Tutar ₺</span><input id="amt" type="number" inputmode="decimal" min="0" placeholder="Tutar gir, lot hesaplansın"></label>
+    <div class="qty-row">
+      <button type="button" id="qMinus">−</button>
+      <input id="qty" type="number" inputmode="numeric" min="1" step="1" value="10">
+      <button type="button" id="qPlus">+</button>
+    </div>
+    <div class="chips" id="qChips">
+      <button class="chip" type="button" data-p="0.25">%25</button>
+      <button class="chip" type="button" data-p="0.5">%50</button>
+      <button class="chip" type="button" data-p="0.75">%75</button>
+      <button class="chip" type="button" data-p="1">Tümü</button>
+    </div>
+    <div style="font-size:13px;color:var(--muted);margin:10px 0" id="shSum"></div>
+    <button class="go-btn buy" id="shGo" type="button">Satın Al</button>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var SLOT_PREFIX='bist-pro-slot-';
+var PREF_KEY='bist-pro-prefs-v1';
+var FEE_RATE=0.0015;
+var DAY_TICKS=120,SESSION_TICKS=108; /* 1 oyun günü = 2 gerçek dakika (1× hız) */
+var VS=Math.sqrt(600/DAY_TICKS); /* kısalan gün için volatilite ölçeği */
+var CRYSTAL_TL_VALUE=25000; /* Her 1 Kristal = 25.000 ₺ nakite çevrilebilir ödül */
+
+var $=function(s,r){return(r||document).querySelector(s)};
+var nf2=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:2,maximumFractionDigits:2});
+var nf0=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+var nf4=new Intl.NumberFormat('tr-TR',{minimumFractionDigits:4,maximumFractionDigits:4});
+var money=function(x){return nf2.format(x)+' ₺'};
+var money0=function(x){return nf0.format(x)+' ₺'};
+var pct=function(x){return(x>=0?'+':'−')+nf2.format(Math.abs(x))+'%'};
+var r2=function(x){return Math.round(x*100)/100};
+var rnd=function(a,b){return a+Math.random()*(b-a)};
+var pick=function(a){return a[Math.floor(Math.random()*a.length)]};
+var esc=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var cssv=function(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()};
+
+/* ---------- TERCİHLER (TEMA & GECE/GÜNDÜZ & SES) ---------- */
+var PREFS={theme:'classic',light:false,sound:true};
+function loadPrefs(){
+  try{var p=JSON.parse(localStorage.getItem(PREF_KEY));if(p)PREFS=Object.assign(PREFS,p)}catch(e){}
+}
+function savePrefs(){
+  try{localStorage.setItem(PREF_KEY,JSON.stringify(PREFS))}catch(e){}
+}
+function applyPrefs(){
+  document.body.setAttribute('data-theme',PREFS.theme||'classic');
+  document.body.classList.toggle('light-mode',!!PREFS.light);
+  var swL=$('#swLightMode'),swS=$('#swSound');
+  if(swL)swL.setAttribute('aria-checked',String(!!PREFS.light));
+  if(swS)swS.setAttribute('aria-checked',String(!!PREFS.sound));
+  document.querySelectorAll('#themeGrid button').forEach(function(b){
+    b.setAttribute('aria-pressed',String(b.dataset.th===PREFS.theme));
+  });
+}
+
+/* ---------- SES SENTEZLEYİCİ ---------- */
+var audioCtx=null;
+function playSfx(type){
+  if(!PREFS.sound)return;
+  try{
+    if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==='suspended')audioCtx.resume();
+    var now=audioCtx.currentTime,osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+    osc.connect(g);g.connect(audioCtx.destination);
+    if(type==='tap'){
+      osc.type='sine';osc.frequency.setValueAtTime(580,now);osc.frequency.exponentialRampToValueAtTime(300,now+0.04);
+      g.gain.setValueAtTime(0.05,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.045);
+      osc.start(now);osc.stop(now+0.05);
+    }else if(type==='buy'){
+      osc.type='triangle';osc.frequency.setValueAtTime(523.25,now);osc.frequency.setValueAtTime(659.25,now+0.06);
+      g.gain.setValueAtTime(0.10,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.17);
+      osc.start(now);osc.stop(now+0.18);
+    }else if(type==='win'){
+      osc.type='sine';osc.frequency.setValueAtTime(587.33,now);osc.frequency.setValueAtTime(783.99,now+0.07);osc.frequency.setValueAtTime(1046.5,now+0.14);
+      g.gain.setValueAtTime(0.12,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.30);
+      osc.start(now);osc.stop(now+0.31);
+    }else if(type==='crystal'){
+      osc.type='sine';
+      osc.frequency.setValueAtTime(660,now);
+      osc.frequency.setValueAtTime(880,now+0.06);
+      osc.frequency.setValueAtTime(1174.66,now+0.12);
+      osc.frequency.setValueAtTime(1567.98,now+0.19);
+      g.gain.setValueAtTime(0.12,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.36);
+      osc.start(now);osc.stop(now+0.38);
+    }else if(type==='loss'){
+      osc.type='sawtooth';osc.frequency.setValueAtTime(210,now);osc.frequency.linearRampToValueAtTime(145,now+0.20);
+      g.gain.setValueAtTime(0.08,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.21);
+      osc.start(now);osc.stop(now+0.22);
+    }
+  }catch(e){}
+}
+
+/* ---------- 35 BIST HİSSESİ VE HER BİRİ İÇİN BENZERSİZ KURUMSAL SVG LOGOLARI ---------- */
+var STOCK_DEFS=[
+  {id:'THYAO',name:'Türk Hava Yolları',sector:'Havacılık',px:312.50,fk:6.4,w:52,c1:'#C8102E',c2:'#0F172A',motif:'thy_wing'},
+  {id:'GARAN',name:'Garanti BBVA',sector:'Bankacılık',px:138.40,fk:5.2,w:62,c1:'#008542',c2:'#052E16',motif:'clover'},
+  {id:'AKBNK',name:'Akbank',sector:'Bankacılık',px:67.80,fk:4.9,w:46,c1:'#E11D48',c2:'#4C0519',motif:'akbnk_ak'},
+  {id:'YKBNK',name:'Yapı Kredi',sector:'Bankacılık',px:33.60,fk:5.1,w:38,c1:'#0284C7',c2:'#0C4A6E',motif:'yk_koç'},
+  {id:'ISCTR',name:'İş Bankası (C)',sector:'Bankacılık',px:15.40,fk:4.8,w:44,c1:'#1D4ED8',c2:'#172554',motif:'is_mono'},
+  {id:'KCHOL',name:'Koç Holding',sector:'Holding',px:184.20,fk:7.1,w:56,c1:'#DC2626',c2:'#1E293B',motif:'koc_ram'},
+  {id:'SAHOL',name:'Sabancı Holding',sector:'Holding',px:96.50,fk:6.8,w:34,c1:'#1E40AF',c2:'#0F172A',motif:'sa_diamond'},
+  {id:'ASELS',name:'Aselsan Elektronik',sector:'Savunma',px:88.90,fk:14.2,w:78,c1:'#0369A1',c2:'#082F49',motif:'asels_radar'},
+  {id:'TUPRS',name:'Tüpraş Rafinerileri',sector:'Enerji',px:172.00,fk:6.5,w:48,c1:'#EA580C',c2:'#1E293B',motif:'flame'},
+  {id:'EREGL',name:'Ereğli Demir Çelik',sector:'Demir-Çelik',px:51.20,fk:11.4,w:30,c1:'#334155',c2:'#0F172A',motif:'steel_beam'},
+  {id:'BIMAS',name:'BİM Birleşik Mağazalar',sector:'Perakende',px:535.00,fk:15.6,w:42,c1:'#DC2626',c2:'#1D4ED8',motif:'bim_box'},
+  {id:'SISE',name:'Şişecam',sector:'Cam & Sanayi',px:42.80,fk:8.9,w:24,c1:'#0284C7',c2:'#1E3A8A',motif:'sise_prism'},
+  {id:'FROTO',name:'Ford Otosan',sector:'Otomotiv',px:1045.00,fk:9.2,w:40,c1:'#1D4ED8',c2:'#0F172A',motif:'ford_oval'},
+  {id:'TOASO',name:'Tofaş Oto Fabrika',sector:'Otomotiv',px:238.50,fk:8.7,w:22,c1:'#B91C1C',c2:'#1F2937',motif:'tofas_wheel'},
+  {id:'TCELL',name:'Turkcell İletişim',sector:'Telekom',px:102.40,fk:10.5,w:32,c1:'#FACC15',c2:'#1E3A8A',motif:'tcell_ant'},
+  {id:'TTKOM',name:'Türk Telekom',sector:'Telekom',px:54.60,fk:9.8,w:26,c1:'#0EA5E9',c2:'#0369A1',motif:'tt_arc'},
+  {id:'PETKM',name:'Petkim Petrokimya',sector:'Petrokimya',px:19.85,fk:12.1,w:16,c1:'#0D9488',c2:'#134E4A',motif:'pet_hex'},
+  {id:'SASA',name:'Sasa Polyester',sector:'Kimya',px:4.45,fk:18.4,w:24,c1:'#4F46E5',c2:'#1E1B4B',motif:'atom'},
+  {id:'HEKTS',name:'Hektaş Ticaret',sector:'Tarım & Kimya',px:4.12,fk:21.0,w:14,c1:'#16A34A',c2:'#14532D',motif:'leaf'},
+  {id:'ENKAI',name:'Enka İnşaat',sector:'İnşaat',px:58.30,fk:10.2,w:46,c1:'#0284C7',c2:'#1E293B',motif:'enka_tower'},
+  {id:'ARCLK',name:'Arçelik',sector:'Dayanıklı Tüketim',px:142.60,fk:11.8,w:20,c1:'#D90429',c2:'#111827',motif:'arcelik_cube'},
+  {id:'VESTL',name:'Vestel Elektronik',sector:'Teknoloji',px:68.40,fk:12.6,w:15,c1:'#DC2626',c2:'#090D16',motif:'vestel_v'},
+  {id:'MGROS',name:'Migros Ticaret',sector:'Perakende',px:518.00,fk:13.9,w:22,c1:'#F97316',c2:'#7C2D12',motif:'migros_m'},
+  {id:'PGSUS',name:'Pegasus Hava Taşımacılığı',sector:'Havacılık',px:234.00,fk:7.3,w:24,c1:'#F59E0B',c2:'#78350F',motif:'pgs_tail'},
+  {id:'TAVHL',name:'TAV Havalimanları',sector:'Havacılık',px:264.50,fk:9.6,w:20,c1:'#2563EB',c2:'#1E3A8A',motif:'tav_runway'},
+  {id:'KOZAL',name:'Koza Altın İşletmeleri',sector:'Madencilik',px:24.80,fk:13.1,w:22,c1:'#D97706',c2:'#451A03',motif:'gold_bar'},
+  {id:'KRDMD',name:'Kardemir (D)',sector:'Demir-Çelik',px:29.40,fk:10.7,w:16,c1:'#475569',c2:'#0F172A',motif:'krd_rail'},
+  {id:'EKGYO',name:'Emlak Konut GYO',sector:'GYO',px:14.90,fk:6.2,w:18,c1:'#0891B2',c2:'#164E63',motif:'ek_home'},
+  {id:'DOAS',name:'Doğuş Otomotiv',sector:'Otomotiv',px:215.00,fk:5.4,w:18,c1:'#1E293B',c2:'#090D16',motif:'doas_d'},
+  {id:'ALARK',name:'Alarko Holding',sector:'Holding',px:98.70,fk:6.9,w:18,c1:'#059669',c2:'#064E3B',motif:'alark_a'},
+  {id:'ASTOR',name:'Astor Enerji',sector:'Enerji',px:114.20,fk:14.8,w:26,c1:'#16A34A',c2:'#052E16',motif:'bolt'},
+  {id:'KONTR',name:'Kontrolmatik Teknoloji',sector:'Teknoloji',px:48.60,fk:19.5,w:18,c1:'#7C3AED',c2:'#2E1065',motif:'kontr_chip'},
+  {id:'ULKER',name:'Ülker Bisküvi',sector:'Gıda',px:136.80,fk:8.4,w:18,c1:'#DC2626',c2:'#7F1D1D',motif:'ulker_crown'},
+  {id:'CCOLA',name:'Coca-Cola İçecek',sector:'İçecek',px:64.50,fk:11.2,w:24,c1:'#B91C1C',c2:'#450A0A',motif:'ccola_wave'},
+  {id:'MIATK',name:'Mia Teknoloji',sector:'Teknoloji',px:44.20,fk:16.7,w:16,c1:'#0284C7',c2:'#0F172A',motif:'miatk_net'}
+];
+var DEF={};STOCK_DEFS.forEach(function(d){DEF[d.id]=d});
+var IDX={
+  15:STOCK_DEFS.slice(0,15).map(function(d){return d.id}),
+  25:STOCK_DEFS.slice(0,25).map(function(d){return d.id}),
+  35:STOCK_DEFS.map(function(d){return d.id})
+};
+
+/* Her bir hissenin kendi sektör ve marka kimliğine özgü benzersiz SVG Logo üreticisi */
+function getStockLogoSVG(id){
+  var d=DEF[id]||{id:id,c1:'#0284C7',c2:'#0F172A',motif:'default'};
+  var gid='lg_'+id;
+  var sym='';
+  switch(d.motif){
+    case 'thy_wing':
+      sym='<path d="M9 26C16 24 23 17 29 10C26 18 21 24 13 27Z" fill="#fff"/><path d="M12 19L23 13L17 21Z" fill="#FDE047"/>';break;
+    case 'clover':
+      sym='<circle cx="15" cy="15" r="4.3" fill="#4ADE80"/><circle cx="23" cy="15" r="4.3" fill="#fff"/><circle cx="15" cy="23" r="4.3" fill="#fff"/><circle cx="23" cy="23" r="4.3" fill="#4ADE80"/>';break;
+    case 'akbnk_ak':
+      sym='<path d="M10 26L16.5 12L23 26H19.5L16.5 19L13.5 26Z" fill="#fff"/><path d="M22 14H28V17H25V26H22Z" fill="#FDE047"/>';break;
+    case 'arcelik_cube':
+      sym='<polygon points="19,8 29,14 29,25 19,31 9,25 9,14" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M19 8V19.5M19 19.5L29 14M19 19.5L9 14" stroke="#38BDF8" stroke-width="2"/><circle cx="19" cy="24" r="2.5" fill="#FDE047"/>';break;
+    case 'yk_koç':
+      sym='<path d="M11 11L19 20L27 11" fill="none" stroke="#38BDF8" stroke-width="3.2" stroke-linecap="round"/><path d="M19 20V28" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>';break;
+    case 'is_mono':
+      sym='<circle cx="19" cy="12" r="2.5" fill="#FACC15"/><rect x="17" y="16.5" width="4" height="11" rx="1.5" fill="#fff"/><path d="M13 21H25" stroke="#60A5FA" stroke-width="2.5" stroke-linecap="round"/>';break;
+    case 'koc_ram':
+      sym='<path d="M11 21C10 14 16 11 19 17C22 11 28 14 27 21" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><polygon points="15,21 23,21 19,28" fill="#FDE047"/>';break;
+    case 'sa_diamond':
+      sym='<polygon points="19,8 29,19 19,30 9,19" fill="none" stroke="#60A5FA" stroke-width="2.4"/><text x="19" y="22.5" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="10">SA</text>';break;
+    case 'asels_radar':
+      sym='<circle cx="19" cy="19" r="9.5" fill="none" stroke="#38BDF8" stroke-width="2"/><circle cx="19" cy="19" r="4" fill="#fff"/><path d="M19 19L27 11" stroke="#FACC15" stroke-width="2.5" stroke-linecap="round"/>';break;
+    case 'flame':
+      sym='<path d="M19 9C23 15 26 18 26 22.5A7 7 0 0112 22.5C12 19 14.5 16 16.5 14C16.5 17 18.5 18 19 9Z" fill="#FDE047"/>';break;
+    case 'steel_beam':
+      sym='<path d="M11 11H27V15H21V23H27V27H11V23H17V15H11V11Z" fill="#E2E8F0"/>';break;
+    case 'bim_box':
+      sym='<rect x="9" y="12" width="20" height="14" rx="3" fill="#fff"/><text x="19" y="22.5" text-anchor="middle" fill="#DC2626" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="9.5">BİM</text>';break;
+    case 'sise_prism':
+      sym='<polygon points="19,8 28,27 10,27" fill="none" stroke="#7DD3FC" stroke-width="2.4"/><line x1="19" y1="8" x2="19" y2="27" stroke="#fff" stroke-width="1.8"/>';break;
+    case 'ford_oval':
+      sym='<ellipse cx="19" cy="19" rx="12" ry="7" fill="none" stroke="#fff" stroke-width="2.2"/><text x="19" y="22" text-anchor="middle" fill="#93C5FD" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="8.5">FORD</text>';break;
+    case 'tofas_wheel':
+      sym='<circle cx="19" cy="19" r="9.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="19" cy="19" r="3" fill="#FDE047"/><path d="M19 9.5V16M11 23L16.5 20.5M27 23L21.5 20.5" stroke="#fff" stroke-width="2"/>';break;
+    case 'tcell_ant':
+      sym='<circle cx="19" cy="24" r="3" fill="#fff"/><path d="M13 19A8.5 8.5 0 0125 19" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M9.5 14.5A13.5 13.5 0 0128.5 14.5" fill="none" stroke="#FDE047" stroke-width="2.4" stroke-linecap="round"/>';break;
+    case 'tt_arc':
+      sym='<path d="M10 13H28M19 13V27" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><path d="M12 18H26" stroke="#7DD3FC" stroke-width="2.5" stroke-linecap="round"/>';break;
+    case 'pet_hex':
+      sym='<polygon points="19,8 28,13.5 28,24.5 19,30 10,24.5 10,13.5" fill="none" stroke="#5EEAD4" stroke-width="2.4"/><circle cx="19" cy="19" r="3.8" fill="#fff"/>';break;
+    case 'atom':
+      sym='<ellipse cx="19" cy="19" rx="10" ry="4.5" transform="rotate(30 19 19)" fill="none" stroke="#C4B5FD" stroke-width="2"/><ellipse cx="19" cy="19" rx="10" ry="4.5" transform="rotate(-30 19 19)" fill="none" stroke="#fff" stroke-width="2"/><circle cx="19" cy="19" r="2.5" fill="#FDE047"/>';break;
+    case 'leaf':
+      sym='<path d="M11 26C11 15 21 10 28 10C28 18 23 26 11 26Z" fill="#86EFAC"/><path d="M12 25L24 14" stroke="#14532D" stroke-width="2" stroke-linecap="round"/>';break;
+    case 'enka_tower':
+      sym='<rect x="11" y="15" width="6" height="14" rx="1" fill="#fff"/><rect x="20" y="10" width="7" height="19" rx="1" fill="#38BDF8"/>';break;
+    case 'vestel_v':
+      sym='<path d="M10 11L19 27L28 11H23.5L19 20L14.5 11Z" fill="#fff"/>';break;
+    case 'migros_m':
+      sym='<path d="M10 26V12L19 20L28 12V26" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';break;
+    case 'pgs_tail':
+      sym='<path d="M10 25C13 15 21 11 28 11C25 18 21 22 15 25Z" fill="#FDE047"/><circle cx="14" cy="15" r="2.5" fill="#fff"/>';break;
+    case 'tav_runway':
+      sym='<path d="M11 26L16 11H22L27 26" fill="none" stroke="#93C5FD" stroke-width="2.4"/><line x1="19" y1="13" x2="19" y2="25" stroke="#fff" stroke-width="2" stroke-dasharray="3 2"/>';break;
+    case 'gold_bar':
+      sym='<polygon points="13,14 25,14 28,25 10,25" fill="#FACC15" stroke="#FEF08A" stroke-width="1.2"/>';break;
+    case 'krd_rail':
+      sym='<rect x="11" y="11" width="16" height="3.5" fill="#fff"/><rect x="16.5" y="14.5" width="5" height="9" fill="#94A3B8"/><rect x="10" y="23.5" width="18" height="3.5" fill="#fff"/>';break;
+    case 'ek_home':
+      sym='<path d="M10 19L19 10L28 19" fill="none" stroke="#67E8F9" stroke-width="2.8" stroke-linecap="round"/><rect x="13" y="18" width="12" height="10" rx="1.5" fill="#fff"/>';break;
+    case 'doas_d':
+      sym='<path d="M13 11H19A8 8 0 0119 27H13Z" fill="none" stroke="#fff" stroke-width="3"/>';break;
+    case 'alark_a':
+      sym='<path d="M11 26L19 10L27 26M14 21H24" fill="none" stroke="#6EE7B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>';break;
+    case 'bolt':
+      sym='<path d="M21 8L12 20H19L17 30L26 18H19L21 8Z" fill="#FDE047"/>';break;
+    case 'kontr_chip':
+      sym='<rect x="13" y="13" width="12" height="12" rx="2" fill="none" stroke="#E9D5FF" stroke-width="2.2"/><path d="M16 9V13M22 9V13M16 25V29M22 25V29M9 16H13M9 22H13M25 16H29M25 22H29" stroke="#fff" stroke-width="2"/>';break;
+    case 'ulker_crown':
+      sym='<path d="M10 24L12 13L19 19L26 13L28 24Z" fill="#FDE047"/><rect x="10" y="25" width="18" height="2.5" rx="1" fill="#fff"/>';break;
+    case 'ccola_wave':
+      sym='<path d="M9 17C14 12 24 22 29 17" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M9 22C14 17 24 27 29 22" fill="none" stroke="#FCA5A5" stroke-width="2.2" stroke-linecap="round"/>';break;
+    case 'miatk_net':
+      sym='<circle cx="19" cy="11" r="2.5" fill="#38BDF8"/><circle cx="11" cy="24" r="2.5" fill="#fff"/><circle cx="27" cy="24" r="2.5" fill="#fff"/><path d="M19 11L11 24H27Z" fill="none" stroke="#7DD3FC" stroke-width="1.8"/>';break;
+    default:
+      sym='<text x="19" y="23.5" text-anchor="middle" fill="#fff" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="12">'+id.slice(0,3)+'</text>';
+  }
+  return '<svg viewBox="0 0 38 38" aria-hidden="true">'+
+    '<defs><linearGradient id="'+gid+'" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="'+d.c1+'"/><stop offset="100%" stop-color="'+d.c2+'"/></linearGradient></defs>'+
+    '<rect width="38" height="38" rx="10" fill="url(#'+gid+')"/>'+
+    '<rect x="0.75" y="0.75" width="36.5" height="36.5" rx="9.5" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="1"/>'+
+    sym+
+  '</svg>';
+}
+
+/* ---------- 2. DÖVİZ, MADENLER & KRİPTO RASYONEL VEKTÖREL SEMBOLLERİ ---------- */
+var FX_DEFS=[
+  {id:'USD',name:'Amerikan Doları (USD/TRY)',unit:'$',base:36.45,cat:'fx',vol:0.00055},
+  {id:'EUR',name:'Avrupa Para Birimi (EUR/TRY)',unit:'€',base:39.60,cat:'fx',vol:0.00060},
+  {id:'XAU',name:'Gram Altın (24 Ayar)',unit:'gr',base:3380.00,cat:'fx',vol:0.00085},
+  {id:'XAG',name:'Gram Gümüş (999)',unit:'gr',base:39.40,cat:'fx',vol:0.00120},
+  {id:'BTC',name:'Bitcoin (BTC)',unit:'BTC',base:3540000.00,usdBase:97120,cat:'crypto',vol:0.0045},
+  {id:'ETH',name:'Ethereum (ETH)',unit:'ETH',base:124500.00,usdBase:3415,cat:'crypto',vol:0.0058}
+];
+var FX_MAP={};FX_DEFS.forEach(function(f){FX_MAP[f.id]=f});
+FX_DEFS.forEach(function(f){f.vol*=VS});
+
+function getAssetSVG(id){
+  if(id==='USD'){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gUSD" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#16A34A"/><stop offset="100%" stop-color="#064E3B"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#gUSD)"/><circle cx="20" cy="20" r="13" fill="none" stroke="#86EFAC" stroke-width="1.5" stroke-dasharray="3 2"/><text x="20" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20">$</text></svg>';
+  }
+  if(id==='EUR'){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gEUR" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2563EB"/><stop offset="100%" stop-color="#1E1B4B"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#gEUR)"/><circle cx="20" cy="20" r="13.5" fill="none" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="2 3.2"/><text x="19.5" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="19">€</text></svg>';
+  }
+  if(id==='XAU'){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gXAU" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FDE047"/><stop offset="55%" stop-color="#EAB308"/><stop offset="100%" stop-color="#A16207"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="#291D04" stroke="#EAB308" stroke-width="1.2"/><polygon points="12,14 28,14 32,26 8,26" fill="url(#gXAU)"/><polygon points="14,16 26,16 28.5,24 11.5,24" fill="none" stroke="#FEF9C3" stroke-width="1"/><text x="20" y="22.5" text-anchor="middle" fill="#422006" font-family="IBM Plex Mono,monospace" font-weight="800" font-size="7.5">995 AU</text></svg>';
+  }
+  if(id==='XAG'){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gXAG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="55%" stop-color="#94A3B8"/><stop offset="100%" stop-color="#475569"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="#0F172A" stroke="#94A3B8" stroke-width="1.2"/><polygon points="12,14 28,14 32,26 8,26" fill="url(#gXAG)"/><text x="20" y="22.5" text-anchor="middle" fill="#0F172A" font-family="IBM Plex Mono,monospace" font-weight="800" font-size="7.5">999 AG</text></svg>';
+  }
+  if(id==='BTC'){
+    return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gBTC" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F97316"/><stop offset="100%" stop-color="#C2410C"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="#1F1209" stroke="#F97316" stroke-width="1.2"/><circle cx="20" cy="20" r="13" fill="url(#gBTC)"/><text x="20" y="26" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="19" transform="rotate(-10 20 20)">₿</text></svg>';
+  }
+  return '<svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="gETH" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#818CF8"/><stop offset="100%" stop-color="#4338CA"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="#111329" stroke="#818CF8" stroke-width="1.2"/><polygon points="20,7 28,20 20,24.5 12,20" fill="#C7D2FE"/><polygon points="20,7 28,20 20,24.5" fill="url(#gETH)"/><polygon points="20,26.8 28,22.2 20,33 12,22.2" fill="#A5B4FC"/></svg>';
+}
+
+/* ---------- 5. GERÇEK HAYATTAKİ TEFAS YATIRIM FONLARI ---------- */
+var FUND_DEFS=[
+  {id:'TI1',code:'TI1',name:'İş Portföy Para Piyasası (TL) Fonu',inst:'İş Portföy Yönetimi A.Ş.',risk:'Çok Düşük Risk (1/7)',desc:'TCMB politika faizi ve BIST repo-ters repo piyasasına endeksli, günlük düzenli pozitif getiri sağlayan likit fon.',fee:'%1,05/yıl · %10 Stopaj',type:'mm'},
+  {id:'TP2',code:'TP2',name:'Tera Portföy Para Piyasası (TL) Fonu',inst:'Tera Portföy Yönetimi A.Ş.',risk:'Çok Düşük Risk (1/7)',desc:'Yüksek faiz dönemlerinde kısa vadeli özel sektör tahvili ve ters repo ile mevduat üstü günlük getiri hedefler.',fee:'%1,15/yıl · %10 Stopaj',type:'mm_hi'},
+  {id:'TTA',code:'TTA',name:'İş Portföy Altın Fonu',inst:'İş Portföy Yönetimi A.Ş.',risk:'Orta-Yüksek Risk (5/7)',desc:'Portföyünün en az %80’i altın ve altına dayalı kamu kira sertifikalarından oluşur. Gram altın fiyatını izler.',fee:'%1,65/yıl · %10 Stopaj',type:'gold'},
+  {id:'YAS',code:'YAS',name:'Yapı Kredi Portföy Koç Holding İştirak ve Hisse Fonu',inst:'Yapı Kredi Portföy Yönetimi A.Ş.',risk:'Yüksek Risk (6/7)',desc:'Koç Topluluğu şirketleri ve BIST 30 hisselerine yatırım yapar. Hisse yoğun fon olduğu için stopaj %0’dır.',fee:'%2,10/yıl · %0 Stopaj',type:'koc'},
+  {id:'MAC',code:'MAC',name:'Marmara Capital Hisse Senedi Fonu (Hisse Yoğun)',inst:'Marmara Capital Portföy Yönetimi A.Ş.',risk:'Yüksek Risk (6/7)',desc:'Değer yatırımı stratejisiyle BIST’teki iskontolu sanayi ve holding hisselerine uzun vadeli yatırım yapar. %0 Stopaj.',fee:'%2,25/yıl · %0 Stopaj',type:'eq'},
+  {id:'AFT',code:'AFT',name:'Ak Portföy Yeni Teknolojiler Yabancı Hisse Fonu',inst:'Ak Portföy Yönetimi A.Ş.',risk:'Yüksek Risk (6/7)',desc:'Apple, NVIDIA, Microsoft gibi küresel teknoloji devlerine yatırım yapar; hem USD kuru hem Nasdaq artışından etkilenir.',fee:'%2,50/yıl · %10 Stopaj',type:'tech'},
+  {id:'YAY',code:'YAY',name:'Yapı Kredi Portföy Yabancı Teknoloji Sektörü Fonu',inst:'Yapı Kredi Portföy Yönetimi A.Ş.',risk:'Yüksek Risk (6/7)',desc:'Yarı iletken, yapay zekâ ve bulut bilişim şirketlerinden oluşan döviz bazlı teknoloji fonu.',fee:'%2,45/yıl · %10 Stopaj',type:'tech2'},
+  {id:'IPB',code:'IPB',name:'İstanbul Portföy Birinci Değişken Fon',inst:'İstanbul Portföy Yönetimi A.Ş.',risk:'Orta-Yüksek Risk (5/7)',desc:'Piyasa koşullarına göre hisse senedi, eurobond, döviz ve mevduat dağılımını aktif yöneten çoklu varlık fonu.',fee:'%2,20/yıl · %10 Stopaj',type:'var'},
+  {id:'DZM',code:'DZM',name:'Deniz Portföy Gümüş Fon Sepeti Fonu',inst:'Deniz Portföy Yönetimi A.Ş.',risk:'Yüksek Risk (6/7)',desc:'Uluslararası gümüş borsa yatırım fonlarına (ETF) yatırım yaparak gümüş ons ve kur hareketlerini yansıtır.',fee:'%1,85/yıl · %10 Stopaj',type:'silver'}
+];
+var FUND_MAP={};FUND_DEFS.forEach(function(f){FUND_MAP[f.id]=f});
+function fundTax(id){return FUND_MAP[id].fee.indexOf('%10 Stopaj')>=0?0.10:0}
+
+/* ---------- TÜRK BANKALARI: MEVDUAT FAİZİ & KATILIM KÂR PAYI ---------- */
+var BANK_DEFS=[
+  {id:'ZIRAAT',name:'Ziraat Bankası',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:0.0,color:'#DC2626'},
+  {id:'VAKIF',name:'VakıfBank',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:0.5,color:'#F59E0B'},
+  {id:'HALK',name:'Halkbank',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:0.3,color:'#0284C7'},
+  {id:'ISBANK',name:'Türkiye İş Bankası',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:0.8,color:'#1D4ED8'},
+  {id:'GARANTI',name:'Garanti BBVA',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:1.2,color:'#16A34A'},
+  {id:'AKBANK',name:'Akbank',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:1.5,color:'#E11D48'},
+  {id:'YAPIKREDI',name:'Yapı Kredi',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:1.1,color:'#0EA5E9'},
+  {id:'QNB',name:'QNB Bank',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:2.0,color:'#7C3AED'},
+  {id:'DENIZ',name:'DenizBank',kind:'mevduat',label:'Vadeli Mevduat Faizi',spread:1.8,color:'#0369A1'},
+  {id:'TEB',name:'TEB (Türk Ekonomi Bankası)',kind:'mevduat',label:'Marifetli Mevduat Faizi',spread:1.9,color:'#059669'},
+  {id:'KUVEYT',name:'Kuveyt Türk Katılım',kind:'karpayi',label:'Katılım Kâr Payı Oranı',spread:0.2,color:'#10B981'},
+  {id:'ZIRAATKAT',name:'Ziraat Katılım',kind:'karpayi',label:'Katılım Kâr Payı Oranı',spread:0.0,color:'#B91C1C'},
+  {id:'VAKIFKAT',name:'Vakıf Katılım',kind:'karpayi',label:'Katılım Kâr Payı Oranı',spread:0.4,color:'#D97706'},
+  {id:'ALBARAKA',name:'Albaraka Türk Katılım',kind:'karpayi',label:'Katılım Kâr Payı Oranı',spread:0.7,color:'#EA580C'},
+  {id:'EMLAKKAT',name:'Türkiye Emlak Katılım',kind:'karpayi',label:'Katılım Kâr Payı Oranı',spread:0.6,color:'#0D9488'}
+];
+var BANK_MAP={};BANK_DEFS.forEach(function(b){BANK_MAP[b.id]=b});
+function getBankAnnualRate(bankId){
+  var b=BANK_MAP[bankId];
+  var base=Math.max(46.0,S?S.rate:47.50);
+  return r2(Math.max(46.0,base+(b?b.spread:0)));
+}
+
+/* ---------- KARİYER, VIP TERMİNAL, YAŞAM TARZI & BAŞARIMLAR ---------- */
+var RIVAL_DEFS=[
+  {id:'kenan',name:'Portföy Direktörü Kenan Bey',tag:'Kurumsal BIST Fonu',mult:1.25,vol:0.008},
+  {id:'selin',name:'Kripto & Emtia Uzmanı Selin',tag:'Küresel Makro',mult:1.12,vol:0.014},
+  {id:'mehmet',name:'Temettü Yatırımcısı Mehmet',tag:'Değer Yatırımı',mult:1.45,vol:0.005},
+  {id:'melis',name:'Algoritmik Fon Yöneticisi Melis',tag:'Kantitatif Analiz',mult:1.30,vol:0.009},
+  {id:'haluk',name:'Baş Stratejist Haluk',tag:'Varlık Yönetimi',mult:1.95,vol:0.007}
+];
+
+var VIP_ITEMS=[
+  {id:'vip_comm1',cat:'vip',catName:'VIP Terminal',name:'İndirimli Aracı Kurum Tarifesi',cost:150000,passive:0,desc:'Tüm BIST hisse alım-satım komisyonlarını kalıcı olarak %50 düşürür.'},
+  {id:'vip_depth',cat:'vip',catName:'VIP Terminal',name:'Kurumsal Derinlik & Hedef Fiyat Analizi',cost:450000,passive:0,desc:'Hisse detay ekranında analist hedef fiyatlarını ve isabetli yön sinyallerini açar.'},
+  {id:'vip_zero',cat:'vip',catName:'VIP Terminal',name:'Sıfır Komisyon Kurumsal Lisansı',cost:2500000,passive:0,desc:'Borsa İstanbul işlemlerinde komisyonu tamamen %0,00 yapar.'},
+  {id:'vip_algo',cat:'vip',catName:'VIP Terminal',name:'Otomatik Arbitraj & Likidite Botu',cost:4500000,passive:28000,desc:'Piyasadaki mikro fiyat farklarından her gün +28.000 ₺ pasif getiri sağlar.'}
+];
+
+var LIFESTYLE_ITEMS=[
+  {id:'life_desk',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Profesyonel 3 Monitörlü İşlem İstasyonu',cost:65000,passive:850,desc:'Ev ofisini kurumsal işlem masasına dönüştür. Günlük +850 ₺ analiz geliri.'},
+  {id:'life_cafe',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Nişantaşı Butik Kahve Ortaklığı',cost:380000,passive:4200,desc:'Reel sektörden düzenli nakit akışı: her işlem günü +4.200 ₺ işletme kâr payı.'},
+  {id:'life_flat',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Kadıköy Moda’da Yatırımlık Rezidans',cost:2800000,passive:19500,desc:'Her gün hesabına düzenli +19.500 ₺ kira geliri yatar.'},
+  {id:'life_car',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Lüks Elektrikli Sedan Otomobil',cost:4200000,passive:22000,desc:'Prestijli iş ağı sayesinde günlük +22.000 ₺ danışmanlık geliri.'},
+  {id:'life_villa',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Boğaz Manzaralı Tarihi Yalı Dairesi',cost:18500000,passive:115000,desc:'İstanbul cemiyetinin zirvesi. Günlük +115.000 ₺ pasif gelir.'},
+  {id:'life_yacht',cat:'lifestyle',catName:'Yaşam Tarzı',name:'Özel Motor Yat & Göcek Marina',cost:45000000,passive:290000,desc:'Ege kıyılarında özgürlük ve günlük +290.000 ₺ charter geliri.'}
+];
+
+var ACH_DEFS=[
+  {id:'first_trade',title:'İlk İşlem',desc:'BIST, döviz veya fon piyasasında ilk işlemini gerçekleştir.'},
+  {id:'bist_5',title:'Çeşitlendirilmiş Portföy',desc:'Aynı anda en az 5 farklı BIST hissesine sahip ol.'},
+  {id:'fx_gold',title:'Altın & Döviz Koruması',desc:'Gram Altın ve Dolar/Euro varlıklarında 250.000 ₺ üzeri birikim yap.'},
+  {id:'fund_inv',title:'Bilinçli Fon Yatırımcısı',desc:'TEFAS yatırım fonlarına en az 200.000 ₺ yatır.'},
+  {id:'crystal_touch',title:'Kâhin Dokunuşu',desc:'Kristal Küre’ye dokunarak ilk nakit ödülünü ve borsa kehanetini al.'},
+  {id:'vip_owner',title:'VIP Terminal Kullanıcısı',desc:'VIP Terminal mağazasından ilk özelliğini satın al.'},
+  {id:'net_5m',title:'5 Milyon Kulübü',desc:'Toplam net varlığını 5.000.000 ₺ üzerine çıkar.'},
+  {id:'net_25m',title:'Borsa Duayeni',desc:'Toplam net varlığını 25.000.000 ₺ üzerine çıkar.'},
+  {id:'rank_1',title:'Lider Fon Yöneticisi',desc:'Canlı fon yöneticileri sıralamasında 1. sıraya yüksel.'}
+];
+
+/* ---------- 3 KAYIT BÖLÜMÜ (SAVE SLOTS) YÖNETİMİ ---------- */
+var S=null,MAP={},activeSlot=null,loopTimer=null;
+var ui={tab:'market',ctab:'crystal',sheet:null,mode:'buy'};
+
+function getSlotData(slotNum){
+  try{
+    var raw=localStorage.getItem(SLOT_PREFIX+slotNum);
+    return raw?JSON.parse(raw):null;
+  }catch(e){return null}
+}
+function saveCurrentSlot(){
+  if(!S||!activeSlot)return;
+  try{localStorage.setItem(SLOT_PREFIX+activeSlot,JSON.stringify(S))}catch(e){}
+}
+function ensureStateDefaults(st){
+  if(typeof st.crystals!=='number')st.crystals=5;
+  if(typeof st.orbTouches!=='number')st.orbTouches=0;
+  if(typeof st.orbTotalWon!=='number')st.orbTotalWon=0;
+  if(!st.lastProphecy)st.lastProphecy=null;
+  if(!st.funds)st.funds={};
+  if(!Array.isArray(st.deposits))st.deposits=[];
+  if(typeof st.rate!=='number'||st.rate<46)st.rate=47.50;
+  FUND_DEFS.forEach(function(fn){
+    if(!st.funds[fn.id])st.funds[fn.id]={p:1.0000,ref:1.0000,dailyPct:0};
+  });
+}
+function createNewGame(slotNum,playerName){
+  var startCash=1000000;
+  var state={
+    v:2,
+    slot:slotNum,
+    playerName:(playerName&&playerName.trim())?playerName.trim():('Yatırımcı #'+slotNum),
+    day:1,
+    tick:0,
+    speed:1,
+    rate:47.50,
+    cash:startCash,
+    startCash:startCash,
+    crystals:5,
+    orbTouches:0,
+    orbTotalWon:0,
+    lastProphecy:null,
+    realized:0,
+    fees:0,
+    trades:0,
+    unseen:0,
+    hold:{},
+    fx:{},
+    fxHold:{},
+    funds:{},
+    fundHold:{},
+    deposits:[],
+    ownedItems:{},
+    ach:{},
+    rivals:[],
+    stocks:[],
+    news:[],
+    log:[],
+    idx:[1000],
+    idxRef:1000,
+    nw:[startCash],
+    dayNW:startCash
+  };
+  STOCK_DEFS.forEach(function(d){
+    state.stocks.push({
+      id:d.id,price:d.px,base:d.px,ref:d.px,open:d.px,hi:d.px,lo:d.px,
+      imp:[],hist:[d.px],dayStart:0
+    });
+  });
+  FX_DEFS.forEach(function(f){
+    state.fx[f.id]={p:f.base,ref:f.base};
+  });
+  FUND_DEFS.forEach(function(fn){
+    state.funds[fn.id]={p:1.0000,ref:1.0000,dailyPct:0};
+  });
+  state.rivals=RIVAL_DEFS.map(function(r){
+    return{id:r.id,name:r.name,tag:r.tag,nw:Math.round(startCash*r.mult),vol:r.vol};
+  });
+  return state;
+}
+
+function renderStartScreen(){
+  var grid=$('#slotsGrid');
+  var html='';
+  for(var i=1;i<=3;i++){
+    var data=getSlotData(i);
+    if(data){
+      var achCount=Object.keys(data.ach||{}).length;
+      var estNw=calcSlotNetWorth(data);
+      html+='<div class="slot-card">'+
+        '<div>'+
+          '<div class="slot-head"><span class="slot-num">KAYIT BÖLÜMÜ '+i+'</span><span class="pill up">GÜN '+data.day+'</span></div>'+
+          '<div class="slot-title">'+esc(data.playerName)+'</div>'+
+          '<div class="slot-val">'+money0(estNw)+'</div>'+
+          '<div class="slot-meta">Nakit: '+money0(data.cash)+' · 💎 '+(data.crystals!=null?data.crystals:5)+' Kristal<br>Başarımlar: '+achCount+' / '+ACH_DEFS.length+' · İşlem: '+data.trades+'</div>'+
+        '</div>'+
+        '<div class="slot-actions">'+
+          '<button type="button" class="btn acc" data-loadslot="'+i+'">▶ Oyuna Devam Et</button>'+
+          '<button type="button" class="btn danger" style="height:34px;font-size:12px" data-delslot="'+i+'">Kaydı Sil</button>'+
+        '</div>'+
+      '</div>';
+    }else{
+      html+='<div class="slot-card">'+
+        '<div>'+
+          '<div class="slot-head"><span class="slot-num">KAYIT BÖLÜMÜ '+i+'</span><span class="pill">BOŞ SLOT</span></div>'+
+          '<div class="slot-title">Yeni Kariyer Başlat</div>'+
+          '<div class="slot-meta">Başlangıç Sermayesi: <b>1.000.000 ₺ + 5 💎 Kristal</b><br>35 BIST hissesi, Gerçek TEFAS Fonları, Döviz/Altın ve Kristal Küre ile piyasaya giriş yap.</div>'+
+        '</div>'+
+        '<div class="slot-actions">'+
+          '<input type="text" class="slot-inp" id="slotName_'+i+'" placeholder="Yatırımcı adın (ör. Serkan)" maxlength="22">'+
+          '<button type="button" class="btn gold" data-newslot="'+i+'">+ Yeni Oyun Başlat</button>'+
+        '</div>'+
+      '</div>';
+    }
+  }
+  grid.innerHTML=html;
+}
+
+function calcSlotNetWorth(stObj){
+  var total=stObj.cash||0;
+  var pMap={};(stObj.stocks||[]).forEach(function(s){pMap[s.id]=s.price});
+  for(var k in (stObj.hold||{}))total+=(stObj.hold[k].q*(pMap[k]||0));
+  for(var fk in (stObj.fxHold||{}))total+=(stObj.fxHold[fk].u*((stObj.fx&&stObj.fx[fk])?stObj.fx[fk].p:0));
+  for(var fn in (stObj.fundHold||{}))total+=(stObj.fundHold[fn].u*((stObj.funds&&stObj.funds[fn])?stObj.funds[fn].p:1));
+  (stObj.deposits||[]).forEach(function(d){total+=(d.principal||0)});
+  return total;
+}
+
+function startSlot(slotNum,isNew){
+  activeSlot=slotNum;
+  if(isNew){
+    var inp=$('#slotName_'+slotNum);
+    S=createNewGame(slotNum,inp?inp.value:'');
+    indexStocks();_lastListSig='';
+    pushRealisticNews('macro','Hazine ve Maliye Bakanı Mehmet Şimşek ile Cumhurbaşkanı Recep Tayyip Erdoğan’ın onayladığı ekonomi programı doğrultusunda politika faizi %'+nf2.format(S.rate)+' seviyesinde belirlendi.',null,0.005);
+    saveCurrentSlot();
+  }else{
+    S=getSlotData(slotNum);
+    ensureStateDefaults(S);
+    indexStocks();_lastListSig='';
+  }
+  $('#startScreen').hidden=true;
+  $('#app').hidden=false;
+  $('#bottomNav').hidden=false;
+  buildFxUI();
+  buildDepositsUI();
+  buildFundsUI();
+  setTab('market');
+  if(loopTimer)clearInterval(loopTimer);
+  loopTimer=setInterval(gameLoop,1000);
+  playSfx('win');
+  toast('Hoş geldin '+S.playerName+'! (Kayıt Bölümü '+slotNum+')','good');
+}
+
+function returnToStartMenu(){
+  saveCurrentSlot();
+  if(loopTimer){clearInterval(loopTimer);loopTimer=null}
+  $('#settingsModal').hidden=true;
+  $('#app').hidden=true;
+  $('#bottomNav').hidden=true;
+  $('#startScreen').hidden=false;
+  renderStartScreen();
+}
+
+/* ---------- TEMEL HESAPLAMALAR ---------- */
+function indexStocks(){MAP={};S.stocks.forEach(function(st){MAP[st.id]=st})}
+function dayChg(st){return(st.price/st.ref-1)*100}
+function stockValue(){var v=0;for(var id in S.hold)v+=S.hold[id].q*MAP[id].price;return v}
+function fxValue(cat){
+  var v=0;
+  for(var k in S.fxHold){
+    if(!cat||FX_MAP[k].cat===cat)v+=S.fxHold[k].u*S.fx[k].p;
+  }
+  return v;
+}
+function fundValue(){
+  var v=0;
+  for(var k in S.fundHold){
+    if(S.funds[k])v+=S.fundHold[k].u*S.funds[k].p;
+  }
+  return v;
+}
+function depositValue(){
+  var v=0;
+  (S.deposits||[]).forEach(function(d){v+=d.principal});
+  return v;
+}
+function nw(){return S.cash+stockValue()+fxValue()+fundValue()+depositValue()}
+function calcIdx(n){
+  var l=IDX[n||35],t=0;
+  l.forEach(function(id){t+=MAP[id].price/MAP[id].base});
+  return 1000*t/l.length;
+}
+function chgOf(n){
+  var l=IDX[n],a=0,b=0;
+  l.forEach(function(id){var x=MAP[id];a+=x.price/x.base;b+=x.ref/x.base});
+  return(a/b-1)*100;
+}
+function timeStr(){
+  if(S.tick>=SESSION_TICKS)return'18:00 (Seans Kapalı)';
+  var m=600+Math.floor(S.tick*480/SESSION_TICKS);
+  return(m<600?'0':'')+Math.floor(m/60)+':'+(m%60<10?'0':'')+(m%60);
+}
+function hasItem(id){return!!(S&&S.ownedItems&&S.ownedItems[id])}
+function feeRate(){
+  if(hasItem('vip_zero'))return 0;
+  if(hasItem('vip_comm1'))return FEE_RATE*0.5;
+  return FEE_RATE;
+}
+function dailyPassive(){
+  var sum=0;
+  VIP_ITEMS.concat(LIFESTYLE_ITEMS).forEach(function(it){if(hasItem(it.id))sum+=it.passive});
+  return sum;
+}
+function getRank(v){
+  if(v>=50000000)return'HOLDİNG PATRONU';
+  if(v>=15000000)return'FON DİREKTÖRÜ';
+  if(v>=5000000)return'PORTFÖY YÖNETİCİSİ';
+  if(v>=2000000)return'DENEYİMLİ YATIRIMCI';
+  return'BİREYSEL YATIRIMCI';
+}
+
+/* ---------- KRİSTAL PARA ÖDÜLÜ VE SİHİRLİ KRİSTAL KÜRE ---------- */
+function redeemCrystals(){
+  if(!S||S.crystals<=0)return toast('Bozdurulacak kristalin bulunmuyor.','bad');
+  var count=S.crystals;
+  var gain=count*CRYSTAL_TL_VALUE;
+  S.cash+=gain;
+  S.crystals=0;
+  playSfx('crystal');
+  toast('💎 '+count+' Kristal bozduruldu! Hesabına +'+money0(gain)+' eklendi!','good');
+  saveCurrentSlot();renderAll();
+}
+
+function touchCrystalOrb(){
+  if(!S)return;
+  if(S.orbDay===S.day)return toast('🔮 Küre bu oyun gününde zaten kullanıldı. Yeni gün başlayınca tekrar dokun.','warn');
+  S.orbDay=S.day;
+  var r=Math.random();
+  var prize=0;
+  if(r<0.45){
+    prize=Math.round(rnd(5,35))*100;
+  }else if(r<0.78){
+    prize=Math.round(rnd(40,120))*100;
+  }else if(r<0.94){
+    prize=Math.round(rnd(125,280))*100;
+  }else{
+    prize=Math.round(rnd(300,500))*100;
+  }
+  prize=Math.min(50000,Math.max(500,prize));
+
+  var bonusCrystal=(Math.random()<0.10)?1:0;
+  if(bonusCrystal>0)S.crystals=(S.crystals||0)+bonusCrystal;
+
+  S.cash+=prize;
+  S.orbTouches=(S.orbTouches||0)+1;
+  S.orbTotalWon=(S.orbTotalWon||0)+prize;
+
+  var targetStock=pick(S.stocks);
+  var predictUp=(Math.random()<0.55);
+  var correct=(Math.random()<0.65); /* kehanet %65 isabetli */
+  var willRise=predictUp;
+  var mag=rnd(0.028,0.055);
+  applyStockImpulse(targetStock,(correct?predictUp:!predictUp)?mag:-mag);
+
+  S.lastProphecy={
+    id:targetStock.id,
+    name:DEF[targetStock.id].name,
+    up:willRise,
+    prize:prize,
+    bonusCrystal:bonusCrystal,
+    t:'Gün '+S.day+' · '+timeStr()
+  };
+
+  var orbEl=$('#crystalOrbBtn');
+  if(orbEl){
+    orbEl.classList.remove('spin');
+    void orbEl.offsetWidth;
+    orbEl.classList.add('spin');
+  }
+
+  playSfx('crystal');
+  toast('🔮 +'+money0(prize)+(bonusCrystal?' +1💎':'')+' · Kehanet: '+targetStock.id+' '+(willRise?'▲ Yükselecek':'▼ Düşecek'),'good');
+  checkAchievements();
+  saveCurrentSlot();
+  renderAll();
+}
+
+/* ---------- 4. GERÇEKÇİ DÜNYA & EKONOMİ HABERLERİ ---------- */
+var REAL_NEWS_POOL=[
+  {cat:'macro',txt:'Cumhurbaşkanı Recep Tayyip Erdoğan ve Hazine ve Maliye Bakanı Mehmet Şimşek ekonomi koordinasyon toplantısı sonrası enflasyonda kalıcı düşüş vurgusuyla politika faizinde 100 baz puan indirim kararı alındığını duyurdu.',sec:'Bankacılık',eff:0.022,rateDelta:-1.0,fxEff:0.003},
+  {cat:'macro',txt:'Hazine ve Maliye Bakanı Mehmet Şimşek, fiyat istikrarını korumak ve TL mevduat ile katılım hesaplarının cazibesini artırmak amacıyla politika faizinin 150 baz puan yükseltildiğini açıkladı.',sec:'Bankacılık',eff:-0.009,rateDelta:1.5,fxEff:-0.004},
+  {cat:'macro',txt:'Cumhurbaşkanı Recep Tayyip Erdoğan, üretim ve yatırım ortamını desteklemek üzere ekonomi yönetimiyle istişare sonucunda faiz oranlarını düşürdüklerini açıkladı.',sec:'Holding',eff:0.020,rateDelta:-1.0,fxEff:0.004},
+  {cat:'macro',txt:'Hazine ve Maliye Bakanı Mehmet Şimşek ve Cumhurbaşkanı Recep Tayyip Erdoğan onaylı Orta Vadeli Program kapsamında sıkı para politikası teyit edildi; faiz oranı 100 baz puan yükseltildi.',sec:'Holding',eff:-0.006,rateDelta:1.0,fxEff:-0.003},
+  {cat:'macro',txt:'TCMB Para Politikası Kurulu, Hazine ve Maliye Bakanı Mehmet Şimşek’in dezenflasyon programıyla uyumlu şekilde politika faizini sabit tuttu; banka mevduat ve kâr payı oranları dengeli seyrediyor.',sec:'Bankacılık',eff:0.005,rateDelta:0,fxEff:-0.001},
+  {cat:'world',txt:'ABD Merkez Bankası (FED) üyeleri yılın geri kalanında faiz indirimlerine kapıyı açık bıraktı; Ons Altın ve Bitcoin yükselişe geçti.',sec:null,eff:0.012,fxEff:0.008,crEff:0.025},
+  {cat:'world',txt:'Avrupa Birliği sanayi üretim verileri toparlanma sinyali verdi; Türkiye’nin ihracatçı otomotiv ve beyaz eşya devleri pozitif ayrışıyor.',sec:'Otomotiv',eff:0.026,fxEff:0.002},
+  {cat:'world',txt:'Orta Doğu’daki arz endişeleriyle Brent petrol 82 doların üzerine çıktı; enerji hisseleri yükselirken havacılıkta maliyet baskısı izleniyor.',sec:'Enerji',eff:0.028,fxEff:0.005},
+  {cat:'co',txt:'Türk Hava Yolları ve Pegasus aylık yolcu doluluk oranlarında tarihi rekor açıkladı; havacılık endeksi öncülüğünde BIST yükseliyor.',sec:'Havacılık',eff:0.032},
+  {cat:'co',txt:'Savunma sanayii ihracat sözleşmeleri 7 milyar dolar barajını aştı; ASELSAN tahtasında kurumsal alımlar dikkat çekiyor.',id:'ASELS',eff:0.038},
+  {cat:'co',txt:'Otomotiv Distribütörleri Derneği verilerine göre iç pazarda elektrikli ve ticari araç satışları beklentileri aştı.',sec:'Otomotiv',eff:0.024},
+  {cat:'co',txt:'Perakende zincirlerinde gıda enflasyonu ve mağaza açılışlarıyla birlikte güçlü çeyreklik ciro büyümesi bekleniyor.',sec:'Perakende',eff:0.021},
+  {cat:'crypto',txt:'ABD spot Bitcoin ve Ethereum ETF’lerine haftalık 1,2 milyar dolarlık net kurumsal giriş kaydedildi.',sec:null,eff:0.005,crEff:0.034},
+  {cat:'crypto',txt:'Merkez bankalarının altın rezerv alımları son 10 yılın zirvesinde; Gram Altın ve Gümüş yatırımcısına kazandırmaya devam ediyor.',sec:null,eff:0.004,fxEff:0.011}
+];
+
+function pushRealisticNews(cat,txt,id,eff){
+  S.news.unshift({
+    cat:cat,txt:txt,id:id||null,
+    t:'Gün '+S.day+' · '+timeStr(),
+    px:id&&MAP[id]?MAP[id].price:null,
+    eff:eff||0
+  });
+  if(S.news.length>60)S.news.pop();
+  if(ui.tab!=='news')S.unseen++;
+}
+
+function triggerMacroNews(){
+  var item=pick(REAL_NEWS_POOL);
+  if(item.rateDelta){
+    S.rate=r2(Math.max(46.0,Math.min(58.0,S.rate+item.rateDelta)));
+  }
+  if(item.id&&MAP[item.id]){
+    applyStockImpulse(MAP[item.id],item.eff);
+  }else if(item.sec){
+    S.stocks.forEach(function(st){if(DEF[st.id].sector===item.sec)applyStockImpulse(st,item.eff)});
+  }else if(item.eff){
+    S.stocks.forEach(function(st){applyStockImpulse(st,item.eff*rnd(0.6,1.3))});
+  }
+  if(item.fxEff){
+    S.fx.USD.p=r2(S.fx.USD.p*(1+item.fxEff*rnd(0.7,1.2)));
+    S.fx.EUR.p=r2(S.fx.EUR.p*(1+item.fxEff*rnd(0.7,1.2)));
+    S.fx.XAU.p=r2(S.fx.XAU.p*(1+item.fxEff*1.35));
+    S.fx.XAG.p=r2(S.fx.XAG.p*(1+item.fxEff*1.45));
+  }
+  if(item.crEff){
+    S.fx.BTC.p=r2(S.fx.BTC.p*(1+item.crEff*rnd(0.8,1.3)));
+    S.fx.ETH.p=r2(S.fx.ETH.p*(1+item.crEff*rnd(0.9,1.4)));
+  }
+  pushRealisticNews(item.cat,item.txt,item.id,item.eff);
+}
+
+function applyStockImpulse(st,total){
+  var n=Math.max(3,Math.round(rnd(25,45)*DAY_TICKS/600));
+  st.price=r2(Math.max(0.5,st.price*(1+total*0.35)));
+  st.imp.push({v:(total*0.65)/n,n:n});
+}
+
+/* ---------- 5. GERÇEK HAYATTAKİ FON GETİRİ/KAYIP MOTORU ---------- */
+function stepFundsRealistic(){
+  var stepFraction=10/DAY_TICKS;
+  var idxMove=(calcIdx()/(S.prevIdxForFund||calcIdx()))-1;
+  S.prevIdxForFund=calcIdx();
+  var goldMove=(S.fx.XAU.p/(S.prevGoldForFund||S.fx.XAU.p))-1;
+  S.prevGoldForFund=S.fx.XAU.p;
+  var silverMove=(S.fx.XAG.p/(S.prevSilverForFund||S.fx.XAG.p))-1;
+  S.prevSilverForFund=S.fx.XAG.p;
+  var usdMove=(S.fx.USD.p/(S.prevUsdForFund||S.fx.USD.p))-1;
+  S.prevUsdForFund=S.fx.USD.p;
+  var kocMove=((MAP.KCHOL.price/MAP.KCHOL.base+MAP.FROTO.price/MAP.FROTO.base+MAP.TUPRS.price/MAP.TUPRS.base+MAP.YKBNK.price/MAP.YKBNK.base)/4)/(S.prevKocForFund||1)-1;
+  S.prevKocForFund=(MAP.KCHOL.price/MAP.KCHOL.base+MAP.FROTO.price/MAP.FROTO.base+MAP.TUPRS.price/MAP.TUPRS.base+MAP.YKBNK.price/MAP.YKBNK.base)/4;
+
+  FUND_DEFS.forEach(function(fn){
+    var f=S.funds[fn.id];
+    var r=0;
+    if(fn.type==='mm'){
+      r=((S.rate/100)/365)*stepFraction;
+    }else if(fn.type==='mm_hi'){
+      r=(((S.rate+1.8)/100)/365)*stepFraction;
+    }else if(fn.type==='gold'){
+      r=(goldMove*0.92)+(0.0001*stepFraction)+rnd(-0.00012,0.00012);
+    }else if(fn.type==='silver'){
+      r=(silverMove*0.90)+rnd(-0.00018,0.00018);
+    }else if(fn.type==='koc'){
+      r=(kocMove*0.96)+rnd(-0.0002,0.00022);
+    }else if(fn.type==='eq'){
+      r=(idxMove*1.05)+rnd(-0.00025,0.00028);
+    }else if(fn.type==='tech'){
+      r=(usdMove*0.70)+(0.0005*stepFraction)+rnd(-0.0008,0.00095);
+    }else if(fn.type==='tech2'){
+      r=(usdMove*0.75)+(0.00048*stepFraction)+rnd(-0.0009,0.00105);
+    }else if(fn.type==='var'){
+      var dailyMm=((S.rate/100)/365)*stepFraction;
+      r=(idxMove*0.45)+(dailyMm*0.45)+(usdMove*0.10)+rnd(-0.0002,0.00025);
+    }
+    f.p=Math.max(0.1,f.p*(1+r));
+    f.dailyPct=(f.p/f.ref-1)*100;
+  });
+}
+
+/* ---------- SİMÜLASYON ADIMI ---------- */
+var _rafPending=false;
+function scheduleRender(){
+  if(_rafPending)return;
+  _rafPending=true;
+  requestAnimationFrame(function(){_rafPending=false;renderAll()});
+}
+function gameLoop(){
+  if(!S||S.speed===0)return;
+  for(var i=0;i<S.speed;i++)stepSim();
+  scheduleRender();
+}
+
+function stepSim(){
+  S.tick++;
+  if(S.tick>=DAY_TICKS){
+    S.day++;S.tick=0;
+    /* Vadesi Dolan Mevduat Faizi & Katılım Kâr Payı Ödemeleri */
+    if(S.deposits&&S.deposits.length){
+      var remainingDeps=[];
+      S.deposits.forEach(function(dep){
+        if(S.day>=dep.endDay){
+          var totalBack=r2(dep.principal+dep.netGain);
+          S.cash+=totalBack;
+          S.realized+=dep.netGain;
+          playSfx('win');
+          toast('🏦 '+dep.bankName+' ('+dep.days+' gün) vadesi doldu! Anapara + Net Getiri: +'+money(totalBack),'good');
+        }else{
+          remainingDeps.push(dep);
+        }
+      });
+      S.deposits=remainingDeps;
+    }
+    /* Günlük Kristal Para Ödülü (+1 Kristal) */
+    S.crystals=(S.crystals||0)+1;
+    var pass=dailyPassive();
+    if(pass>0){
+      S.cash+=pass;
+      toast('💎 Günlük +1 Kristal ve +'+money0(pass)+' pasif gelir hesabına eklendi!','good');
+    }else{
+      toast('💎 Yeni işlem günü başladı! Günlük +1 Kristal ödülü kazandın.','good');
+    }
+    S.stocks.forEach(function(st){
+      st.ref=st.price;st.open=st.price;st.hi=st.price;st.lo=st.price;st.dayStart=st.hist.length;
+    });
+    for(var fk in S.fx)S.fx[fk].ref=S.fx[fk].p;
+    for(var fn in S.funds)S.funds[fn].ref=S.funds[fn].p;
+    S.idxRef=calcIdx();
+    S.dayNW=nw();
+    triggerMacroNews();
+    saveCurrentSlot();
+  }
+
+  if(S.tick>0&&S.tick%30===0)triggerMacroNews(); /* gün başındaki haberle çakışmaz */
+
+  /* BIST Hisseleri Hareketi */
+  if(S.tick<SESSION_TICKS){
+    var mDrift=rnd(-0.00055,0.00058)*VS;
+    S.stocks.forEach(function(st){
+      var chg=mDrift+rnd(-0.0014,0.0014)*VS;
+      st.imp.forEach(function(x){chg+=x.v;x.n--});
+      st.imp=st.imp.filter(function(x){return x.n>0});
+      var lo=r2(st.ref*0.90),hi=r2(st.ref*1.10);
+      st.price=r2(Math.min(hi,Math.max(lo,st.price*(1+chg))));
+      st.hi=Math.max(st.hi,st.price);
+      st.lo=Math.min(st.lo,st.price);
+    });
+  }
+
+  /* Döviz, Maden ve Kripto Hareketi */
+  var usdStep=rnd(-FX_MAP.USD.vol,FX_MAP.USD.vol*1.04);
+  S.fx.USD.p=r2(Math.max(10,S.fx.USD.p*(1+usdStep)));
+  S.fx.EUR.p=r2(Math.max(10,S.fx.EUR.p*(1+usdStep*0.85+rnd(-FX_MAP.EUR.vol,FX_MAP.EUR.vol))));
+  S.fx.XAU.p=r2(Math.max(500,S.fx.XAU.p*(1+usdStep*0.75+rnd(-FX_MAP.XAU.vol,FX_MAP.XAU.vol*1.06))));
+  S.fx.XAG.p=r2(Math.max(10,S.fx.XAG.p*(1+usdStep*0.75+rnd(-FX_MAP.XAG.vol,FX_MAP.XAG.vol*1.06))));
+  S.fx.BTC.p=r2(Math.max(10000,S.fx.BTC.p*(1+usdStep*0.4+rnd(-FX_MAP.BTC.vol,FX_MAP.BTC.vol*1.05))));
+  S.fx.ETH.p=r2(Math.max(1000,S.fx.ETH.p*(1+usdStep*0.4+rnd(-FX_MAP.ETH.vol,FX_MAP.ETH.vol*1.05))));
+
+  if(S.tick%10===0){
+    stepFundsRealistic();
+    (S.rivals||[]).forEach(function(r){
+      r.nw=Math.max(100000,Math.round(r.nw*(1+rnd(-r.vol*0.35,r.vol*0.42)*(600/DAY_TICKS))));
+    });
+  }
+  if(S.tick%6===0){
+    S.stocks.forEach(function(st){st.hist.push(st.price);if(st.hist.length>180)st.hist.shift()});
+    S.idx.push(calcIdx());if(S.idx.length>300)S.idx.shift();
+    S.nw.push(nw());if(S.nw.length>300)S.nw.shift();
+    checkAchievements();
+  }
+  if(S.tick%30===0)saveCurrentSlot();
+}
+
+/* ---------- BAŞARIM KONTROLÜ ---------- */
+function unlockAch(id){
+  if(S.ach[id])return;
+  S.ach[id]=1;
+  S.crystals=(S.crystals||0)+2; /* Her başarım +2 Kristal Para Ödülü verir */
+  var d=ACH_DEFS.find(function(x){return x.id===id});
+  if(d){playSfx('win');toast('🏆 Başarım: '+d.title+' (+2 💎 Kristal Ödülü!)','good')}
+}
+function checkAchievements(){
+  var n=nw();
+  if(S.trades>=1)unlockAch('first_trade');
+  if(Object.keys(S.hold).length>=5)unlockAch('bist_5');
+  if(fxValue('fx')>=250000)unlockAch('fx_gold');
+  if(fundValue()>=200000)unlockAch('fund_inv');
+  if((S.orbTouches||0)>=1)unlockAch('crystal_touch');
+  if(VIP_ITEMS.some(function(x){return hasItem(x.id)}))unlockAch('vip_owner');
+  if(n>=5000000)unlockAch('net_5m');
+  if(n>=25000000)unlockAch('net_25m');
+  var lb=getLeaderboard();
+  if(lb.length&&lb[0].isMe)unlockAch('rank_1');
+}
+
+/* ---------- GRAFİK & ISI HARİTASI ---------- */
+function spark(arr,up){
+  var a=arr.slice(-30);if(a.length<2)return'';
+  var mn=Math.min.apply(null,a),mx=Math.max.apply(null,a);if(mx===mn){mx+=1;mn-=1}
+  var pts=a.map(function(v,i){return(i/(a.length-1)*64).toFixed(1)+','+((1-(v-mn)/(mx-mn))*20+2).toFixed(1)}).join(' ');
+  return'<svg class="spark '+(up?'up':'down')+'" viewBox="0 0 64 24" width="64" height="24"><polyline points="'+pts+'"/></svg>';
+}
+function drawChart(cv,data,ref){
+  var w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||data.length<2)return;
+  var dpr=Math.min(window.devicePixelRatio||1,2);
+  cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
+  var g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+  var up=cssv('--up'),down=cssv('--down'),muted=cssv('--muted'),lineC=cssv('--line');
+  var mn=Math.min.apply(null,data),mx=Math.max.apply(null,data);
+  if(ref!=null){mn=Math.min(mn,ref);mx=Math.max(mx,ref)}
+  var span=mx-mn||1;mn-=span*.08;mx+=span*.08;
+  var pl=4,pr=54,pt=8,pb=6;
+  var X=function(i){return pl+(w-pl-pr)*i/(data.length-1)};
+  var Y=function(v){return pt+(h-pt-pb)*(1-(v-mn)/(mx-mn))};
+  var last=data[data.length-1],base=ref!=null?ref:data[0],col=last>=base?up:down;
+  g.font='10px '+cssv('--f-mono');g.textBaseline='middle';
+  [0.2,0.5,0.8].forEach(function(f){
+    var v=mn+(mx-mn)*f,y=Math.round(Y(v))+.5;
+    g.strokeStyle=lineC;g.beginPath();g.moveTo(pl,y);g.lineTo(w-pr,y);g.stroke();
+    g.fillStyle=muted;g.fillText(nf2.format(v),w-pr+5,y);
+  });
+  g.beginPath();
+  data.forEach(function(v,i){i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))});
+  g.lineTo(X(data.length-1),h-pb);g.lineTo(X(0),h-pb);g.closePath();
+  g.fillStyle=col;g.globalAlpha=.14;g.fill();g.globalAlpha=1;
+  g.beginPath();data.forEach(function(v,i){i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v))});
+  g.strokeStyle=col;g.lineWidth=2.2;g.stroke();
+}
+
+var mapIx=15,sortBy='az';
+function treemap(items,x,y,w,h){
+  var out=[],total=items.reduce(function(a,i){return a+i.v},0),k=w*h/total;
+  var q=items.map(function(i){return{k:i.k,a:i.v*k}}).sort(function(a,b){return b.a-a.a});
+  function worst(r,side){var s=r.reduce(function(a,i){return a+i.a},0);return Math.max.apply(null,r.map(function(i){var l=s/side,t=i.a/l;return Math.max(l/t,t/l)}))}
+  while(q.length){
+    var side=Math.min(w,h),row=[q.shift()];
+    while(q.length&&worst(row.concat(q[0]),side)<=worst(row,side))row.push(q.shift());
+    var sum=row.reduce(function(a,i){return a+i.a},0),th=sum/side,o=0,wide=w>=h;
+    row.forEach(function(i){var len=i.a/th;out.push(wide?{k:i.k,x:x,y:y+o,w:th,h:len}:{k:i.k,x:x+o,y:y,w:len,h:th});o+=len});
+    if(wide){x+=th;w-=th}else{y+=th;h-=th}
+  }
+  return out;
+}
+function renderMap(){
+  var m=$('#map'),w=m.clientWidth;if(!w)return;
+  var h=Math.round(w*(w<540?0.95:0.46));m.style.height=h+'px';
+  var set=IDX[mapIx].map(function(id){return DEF[id]});
+  var rects=treemap(set.map(function(d){return{k:d.id,v:d.w}}),0,0,w,h);
+  var up=0,dn=0;
+  m.innerHTML=rects.map(function(r){
+    var st=MAP[r.k],c=dayChg(st);if(c>=0)up++;else dn++;
+    var bg=Math.abs(c)<0.35?'#64748B':(c>=0?(c>2.5?'#059669':'#10B981'):(c<-2.5?'#B91C1C':'#EF4444'));
+    var held=S.hold[r.k]?' held':'';
+    var fs=Math.max(9,Math.min(16,r.w/4.5,r.h/2.6));
+    return'<button type="button" class="tile'+held+'" data-id="'+r.k+'" style="left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;background:'+bg+';font-size:'+fs+'px">'+
+      '<b>'+r.k+'</b>'+(r.h>28&&r.w>36?'<span style="font-size:'+(fs*0.82)+'px">'+pct(c)+'</span>':'')+
+    '</button>';
+  }).join('');
+  $('#mapN').textContent='· ▲'+up+' ▼'+dn;
+}
+
+/* ---------- EKRAN GÜNCELLEME FONKSİYONLARI ---------- */
+function renderHeader(){
+  var n=nw();
+  $('#nw').textContent=money(n);
+  $('#slotBadge').textContent='SLOT '+S.slot+' · '+S.playerName.toUpperCase();
+  $('#rankBadge').textContent=getRank(n);
+  $('#clock').textContent='Gün '+S.day+' · '+timeStr();
+  $('#app').classList.toggle('paused',S.speed===0);
+  $('#btnPause').textContent=S.speed===0?'▶':'❚❚';
+  $('#btnSpeed').textContent=S.speed===0?'Durdu':(S.speed+'×');
+  var dChg=(n/S.dayNW-1)*100;
+  var pEl=$('#nwChg');pEl.textContent='Bugün '+pct(dChg);pEl.className='pill '+(dChg>=0?'up':'down');
+  $('#crystalPill').textContent='💎 '+nf0.format(S.crystals||0)+' Kristal';
+  $('#ratePill').textContent='TCMB Faiz %'+nf2.format(S.rate);
+  $('#cash').textContent='Nakit '+money0(S.cash);
+  var prog=Math.max(0,Math.min(1,n/100000000));
+  $('#goalBar').style.width=(prog*100).toFixed(1)+'%';
+  $('#goalTxt').textContent='Hedef 100.000.000 ₺ · %'+nf0.format(prog*100);
+  var b=$('#badge');b.hidden=!(S.unseen>0&&ui.tab!=='news');b.textContent=S.unseen>9?'9+':S.unseen;
+  var tkKey=S.news.slice(0,5).map(function(x){return x.t+x.txt}).join('|');
+  if(renderHeader._lastTk!==tkKey){
+    renderHeader._lastTk=tkKey;
+    var tk=S.news.slice(0,5).map(function(x){return'<span class="tk"><b>●</b>'+esc(x.txt)+'</span>'}).join('');
+    $('#tickerTrack').innerHTML=tk+tk;
+  }
+}
+
+var _lastListSig='';
+function renderMarket(forceFull){
+  [15,25,35].forEach(function(n){
+    $('#v'+n).textContent=nf2.format(calcIdx(n));
+    var c=chgOf(n),el=$('#c'+n);el.textContent=pct(c);el.className='pill '+(c>=0?'up':'down');
+  });
+  drawChart($('#idxChart'),S.idx.slice(-120),S.idxRef);
+  renderMap();
+
+  var q=$('#q').value.trim().toLocaleUpperCase('tr-TR');
+  var list=S.stocks.filter(function(st){
+    var d=DEF[st.id];
+    return!q||d.id.indexOf(q)>=0||d.name.toLocaleUpperCase('tr-TR').indexOf(q)>=0||d.sector.toLocaleUpperCase('tr-TR').indexOf(q)>=0;
+  });
+  if(sortBy==='az')list.sort(function(a,b){return a.id.localeCompare(b.id)});
+  else list.sort(function(a,b){var x=dayChg(b)-dayChg(a);return sortBy==='up'?x:-x});
+
+  var sig=q+'|'+sortBy+'|'+list.map(function(s){return s.id+':'+(S.hold[s.id]?S.hold[s.id].q:0)}).join(',');
+  var listEl=$('#list');
+  if(forceFull||sig!==_lastListSig||!listEl.children.length){
+    _lastListSig=sig;
+    $('#listH').textContent='Borsa İstanbul Hisseleri ('+list.length+')';
+    listEl.innerHTML=list.map(function(st){
+      var d=DEF[st.id],c=dayChg(st),h=S.hold[st.id];
+      return'<button type="button" class="row" data-id="'+st.id+'" id="srow-'+st.id+'">'+
+        '<div class="st-logo">'+getStockLogoSVG(st.id)+'</div>'+
+        '<div class="r-id"><div class="r-top"><b>'+st.id+'</b>'+(h?'<span class="bdg cyan">'+nf0.format(h.q)+' Lot</span>':'')+'</div><div class="r-name">'+esc(d.name)+' · '+esc(d.sector)+'</div></div>'+
+        '<div class="r-spk">'+spark(st.hist,c>=0)+'</div>'+
+        '<div class="r-px"><b class="mono px">'+nf2.format(st.price)+' ₺</b><span class="mono chg '+(c>=0?'up':'down')+'">'+pct(c)+'</span></div>'+
+      '</button>';
+    }).join('');
+  }else{
+    list.forEach(function(st){
+      var row=document.getElementById('srow-'+st.id);if(!row)return;
+      var c=dayChg(st);
+      var pxEl=row.querySelector('.px'),chgEl=row.querySelector('.chg'),spkEl=row.querySelector('.r-spk');
+      if(pxEl)pxEl.textContent=nf2.format(st.price)+' ₺';
+      if(chgEl){chgEl.textContent=pct(c);chgEl.className='mono chg '+(c>=0?'up':'down')}
+      if(spkEl&&S.tick%6===0)spkEl.innerHTML=spark(st.hist,c>=0);
+    });
+  }
+}
+
+/* Döviz, Madenler & Kripto UI */
+function buildFxUI(){
+  var renderCards=function(arr){
+    return arr.map(function(f){
+      return'<div class="fx-card" data-fx="'+f.id+'">'+
+        '<div class="fx-top">'+
+          '<div class="fx-id-wrap">'+
+            '<div class="fx-icon">'+getAssetSVG(f.id)+'</div>'+
+            '<div><div class="fx-code">'+f.id+'</div><div class="fx-name">'+esc(f.name)+'</div></div>'+
+          '</div>'+
+          '<div><div class="fx-px" id="fxp-'+f.id+'"></div><div class="fx-subpx" id="fxc-'+f.id+'"></div></div>'+
+        '</div>'+
+        '<div class="line"><span>Mevcut Miktar</span><b id="fxh-'+f.id+'">0</b></div>'+
+        '<div class="line"><span>Toplam Değer &amp; K/Z</span><b id="fxv-'+f.id+'">0,00 ₺</b></div>'+
+        '<div class="fld"><span>Tutar ₺</span><input type="number" inputmode="decimal" min="0" placeholder="TL tutarı gir"></div>'+
+        '<div class="filters"><button type="button" class="chip" data-fxa="buy">Al</button><button type="button" class="chip" data-fxa="sell">Sat</button><button type="button" class="chip" data-fxa="all">Tümünü Sat</button></div>'+
+      '</div>';
+    }).join('');
+  };
+  $('#fxList').innerHTML=renderCards(FX_DEFS.filter(function(f){return f.cat==='fx'}));
+  $('#cryptoList').innerHTML=renderCards(FX_DEFS.filter(function(f){return f.cat==='crypto'}));
+}
+function renderFx(){
+  var tv=fxValue(),tc=0;for(var k in S.fxHold)tc+=S.fxHold[k].c;
+  var pl=tv-tc;
+  $('#fxSum').innerHTML=
+    '<div class="line"><span>Döviz &amp; Kıymetli Madenler Toplamı</span><b>'+money(fxValue('fx'))+'</b></div>'+
+    '<div class="line"><span>Kripto Paralar Toplamı</span><b>'+money(fxValue('crypto'))+'</b></div>'+
+    '<div class="line"><span>Komisyon (Döviz &amp; Maden · Kripto)</span><b>%'+nf2.format(feeRate()*100)+' · %'+nf2.format(feeRate()*200)+'</b></div>'+
+    '<div class="line"><span>Açık Kâr / Zarar</span><b class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'−')+money(Math.abs(pl))+'</b></div>';
+  FX_DEFS.forEach(function(d){
+    var cur=S.fx[d.id],h=S.fxHold[d.id],chg=(cur.p/cur.ref-1)*100;
+    $('#fxp-'+d.id).textContent=money(cur.p);
+    var ce=$('#fxc-'+d.id);ce.textContent=pct(chg);ce.className='fx-subpx '+(chg>=0?'up':'down');
+    var u=h?h.u:0,val=u*cur.p,ipl=h?val-h.c:0;
+    $('#fxh-'+d.id).textContent=(d.cat==='crypto'?nf4.format(u):nf2.format(u))+' '+d.unit;
+    var ve=$('#fxv-'+d.id);
+    ve.textContent=h?money(val)+' ('+(ipl>=0?'+':'−')+money(Math.abs(ipl))+')':'0,00 ₺';
+    ve.className=h?(ipl>=0?'up':'down'):'';
+  });
+}
+function fxFeeRate(id){return FX_MAP[id].cat==='crypto'?feeRate()*2:feeRate()}
+function tradeFx(id,amt,mode){
+  var cur=S.fx[id],h=S.fxHold[id]||{u:0,c:0},val=h.u*cur.p,fr=fxFeeRate(id);
+  if(mode==='all'){
+    if(val<0.01)return toast('Bu varlıkta bakiyen bulunmuyor.','bad');
+    var fee0=val*fr,pl=val-fee0-h.c;
+    S.cash+=val-fee0;S.fees+=fee0;S.realized+=pl;S.trades++;delete S.fxHold[id];
+    playSfx(pl>=0?'win':'loss');toast(id+' tamamı satıldı · Komisyon '+money(fee0)+' · K/Z '+(pl>=0?'+':'−')+money(Math.abs(pl)),pl>=0?'good':'bad');
+    checkAchievements();saveCurrentSlot();renderAll();return;
+  }
+  if(!(amt>0))return toast('Geçerli bir TL tutarı gir.','bad');
+  if(mode==='buy'){
+    if(amt>S.cash+0.01)return toast('Nakit bakiyen yetersiz.','bad');
+    amt=Math.min(amt,S.cash);
+    var fee=amt*fr;
+    h.u+=(amt-fee)/cur.p;h.c+=amt;S.cash-=amt;S.fees+=fee;S.trades++;S.fxHold[id]=h;
+    playSfx('buy');toast(money(amt)+' tutarında '+id+' alındı (komisyon '+money(fee)+').','good');
+  }else{
+    if(amt>val+0.01)return toast('Satılacak tutar mevcut bakiyeni aşıyor.','bad');
+    amt=Math.min(amt,val);
+    var fee2=amt*fr,frac=amt/val,pl2=amt-fee2-h.c*frac;
+    h.u*=1-frac;h.c*=1-frac;S.cash+=amt-fee2;S.fees+=fee2;S.realized+=pl2;S.trades++;
+    if(h.u*cur.p<0.01)delete S.fxHold[id];
+    playSfx(pl2>=0?'win':'loss');toast(money(amt)+' tutarında '+id+' satıldı · Komisyon '+money(fee2)+' · K/Z '+(pl2>=0?'+':'−')+money(Math.abs(pl2)),pl2>=0?'good':'bad');
+  }
+  checkAchievements();saveCurrentSlot();renderAll();
+}
+
+/* ---------- VADELİ MEVDUAT FAİZİ & KATILIM KÂR PAYI UI (1–32 GÜN) ---------- */
+function buildDepositsUI(){
+  var el=$('#bankList');
+  if(!el)return;
+  el.innerHTML=BANK_DEFS.map(function(b){
+    var isKat=(b.kind==='karpayi');
+    return'<div class="bank-card" data-bank="'+b.id+'">'+
+      '<div class="bank-head">'+
+        '<div><b style="font-size:15px">'+esc(b.name)+'</b><div style="font-size:11px;color:var(--muted)">'+esc(b.label)+' (1–32 Gün)</div></div>'+
+        '<span class="bank-tag '+(isKat?'kat':'mev')+'">'+(isKat?'KÂR PAYI':'MEVDUAT')+'</span>'+
+      '</div>'+
+      '<div class="line"><span>Yıllık '+(isKat?'Kâr Payı':'Mevduat Faizi')+' Oranı</span><b class="bk-rate up" style="font-size:16px">%47,50</b></div>'+
+      '<div class="fld" style="margin:4px 0"><span>Vade (1–32 Gün)</span><input type="number" class="bk-days" inputmode="numeric" min="1" max="32" step="1" value="32" placeholder="1-32"></div>'+
+      '<div class="day-presets">'+
+        '<button type="button" class="mini" data-bkday="1">1 Gün</button>'+
+        '<button type="button" class="mini" data-bkday="7">7 Gün</button>'+
+        '<button type="button" class="mini" data-bkday="14">14 Gün</button>'+
+        '<button type="button" class="mini" data-bkday="21">21 Gün</button>'+
+        '<button type="button" class="mini" data-bkday="32">32 Gün</button>'+
+      '</div>'+
+      '<div class="fld" style="margin:4px 0"><span>Tutar ₺</span><input type="number" class="bk-amt" inputmode="decimal" min="100" placeholder="Yatırılacak tutar"></div>'+
+      '<div class="line" style="font-size:12px"><span>Vade Sonu Net Getiri (%7,5 Stopaj düşülmüş)</span><b class="bk-est up">0,00 ₺</b></div>'+
+      '<button type="button" class="btn '+(isKat?'acc':'gold')+'" style="height:36px;font-size:12px;margin-top:2px" data-bkopen="'+b.id+'">'+(isKat?'Katılım Hesabı Aç':'Vadeli Mevduat Aç')+'</button>'+
+    '</div>';
+  }).join('');
+}
+
+function calcDepositNetGain(principal,annualRate,days){
+  var gross=principal*(annualRate/100)*(days/365);
+  var net=gross*0.925;
+  return r2(net);
+}
+
+function renderDeposits(){
+  var deps=S.deposits||[];
+  var totP=0,totEst=0;
+  deps.forEach(function(d){totP+=d.principal;totEst+=d.netGain});
+  var sumEl=$('#depositSum');
+  if(sumEl){
+    sumEl.innerHTML=
+      '<div class="line"><span>Politika Faizi (Hazine &amp; Maliye / TCMB)</span><b class="gold-txt">%'+nf2.format(S.rate)+'</b></div>'+
+      '<div class="line"><span>Bağlı Vadeli Mevduat &amp; Kâr Payı Anaparası</span><b>'+money(totP)+'</b></div>'+
+      '<div class="line"><span>Vade Sonu Beklenen Net Kazanç</span><b class="up">+'+money(totEst)+'</b></div>';
+  }
+  var actEl=$('#activeDeposits');
+  if(actEl){
+    if(deps.length){
+      actEl.innerHTML='<div class="grp"><span>Aktif Vadeli Hesapların ('+deps.length+')</span></div>'+
+        deps.map(function(d,idx){
+          var rem=Math.max(1,d.endDay-S.day);
+          return'<div class="box dep-active">'+
+            '<div class="line"><b>'+esc(d.bankName)+' · '+esc(d.label)+'</b><span class="pill up">%'+nf2.format(d.rate)+' Yıllık</span></div>'+
+            '<div class="line"><span>Anapara: <b>'+money(d.principal)+'</b></span><span>Vade: <b>'+d.days+' Gün</b> (Kalan: '+rem+' gün)</span></div>'+
+            '<div class="line"><span>Vade Sonu Net Getiri: <b class="up">+'+money(d.netGain)+'</b></span><button type="button" class="mini" data-bkbreak="'+idx+'">Vadesiz Boz (Anapara İade)</button></div>'+
+          '</div>';
+        }).join('');
+    }else{
+      actEl.innerHTML='';
+    }
+  }
+  BANK_DEFS.forEach(function(b){
+    var card=document.querySelector('[data-bank="'+b.id+'"]');if(!card)return;
+    var rate=getBankAnnualRate(b.id);
+    card.querySelector('.bk-rate').textContent='%'+nf2.format(rate);
+    var daysInp=card.querySelector('.bk-days');
+    var amtInp=card.querySelector('.bk-amt');
+    var days=Math.min(32,Math.max(1,Math.floor(Number(daysInp.value)||1)));
+    var amt=Math.max(0,Number(amtInp.value)||0);
+    var est=calcDepositNetGain(amt,rate,days);
+    card.querySelector('.bk-est').textContent='+'+money(est);
+  });
+}
+
+function openDepositAccount(bankId){
+  var b=BANK_MAP[bankId];if(!b)return;
+  var card=document.querySelector('[data-bank="'+bankId+'"]');if(!card)return;
+  var daysRaw=Math.floor(Number(card.querySelector('.bk-days').value)||0);
+  var amt=Number(card.querySelector('.bk-amt').value)||0;
+  if(daysRaw<1||daysRaw>32)return toast('Vade süresi 1 ile 32 gün arasında olmalıdır.','bad');
+  if(!(amt>=100))return toast('En az 100 ₺ tutar girmelisin.','bad');
+  if(amt>S.cash+0.01)return toast('Nakit bakiyen yetersiz.','bad');
+  amt=Math.min(amt,S.cash);
+  var rate=getBankAnnualRate(bankId);
+  var netGain=calcDepositNetGain(amt,rate,daysRaw);
+  S.cash-=amt;
+  S.trades++;
+  if(!S.deposits)S.deposits=[];
+  S.deposits.push({
+    bankId:b.id,
+    bankName:b.name,
+    label:b.label,
+    principal:r2(amt),
+    rate:rate,
+    days:daysRaw,
+    startDay:S.day,
+    endDay:S.day+daysRaw,
+    netGain:netGain
+  });
+  card.querySelector('.bk-amt').value='';
+  playSfx('buy');
+  toast(b.name+' — '+daysRaw+' günlük '+b.label+' açıldı (%'+nf2.format(rate)+')!','good');
+  checkAchievements();saveCurrentSlot();renderAll();
+}
+
+function breakDepositAccount(idx){
+  if(!S.deposits||!S.deposits[idx])return;
+  var dep=S.deposits[idx];
+  S.cash+=dep.principal;
+  S.deposits.splice(idx,1);
+  playSfx('loss');
+  toast(dep.bankName+' hesabı vadesinden önce bozuldu; anapara ('+money(dep.principal)+') iade edildi.','warn');
+  saveCurrentSlot();renderAll();
+}
+
+/* Gerçek Hayattaki TEFAS Yatırım Fonları UI */
+function buildFundsUI(){
+  $('#fundList').innerHTML=FUND_DEFS.map(function(fn){
+    return'<div class="box" data-fn="'+fn.id+'">'+
+      '<div class="line"><div><b style="font-size:15px">'+fn.code+' · '+esc(fn.name)+'</b><div style="font-size:11px;color:var(--accent)">'+esc(fn.inst)+'</div><div style="font-size:11px;color:var(--muted)">'+esc(fn.risk)+' · '+esc(fn.fee)+'</div></div><b class="fn-chg"></b></div>'+
+      '<div style="font-size:12px;color:var(--muted);margin:6px 0">'+esc(fn.desc)+'</div>'+
+      '<div class="line"><span>Birim Pay Fiyatı</span><b class="fn-px">1,0000 ₺</b></div>'+
+      '<div class="line"><span>Mevcut Fon Değerin &amp; Getiri</span><b class="fn-val">0,00 ₺</b></div>'+
+      '<div class="fld"><span>Tutar ₺</span><input type="number" inputmode="decimal" min="0" placeholder="Yatırılacak veya çekilecek tutar"></div>'+
+      '<div class="filters"><button type="button" class="chip" data-fna="buy">Fon Al</button><button type="button" class="chip" data-fna="sell">Fon Sat</button><button type="button" class="chip" data-fna="all">Tamamını Boz</button></div>'+
+    '</div>';
+  }).join('');
+}
+function renderFunds(){
+  renderDeposits();
+  var tv=fundValue(),tc=0;for(var k in S.fundHold)tc+=S.fundHold[k].c;
+  var pl=tv-tc;
+  $('#fundSum').innerHTML=
+    '<div class="line"><span>TCMB Politika Faizi (Referans)</span><b class="gold-txt">%'+nf2.format(S.rate)+'</b></div>'+
+    '<div class="line"><span>Toplam TEFAS Fon Portföyü</span><b>'+money(tv)+'</b></div>'+
+    '<div class="line"><span>Net Fon Getirisi</span><b class="'+(pl>=0?'up':'down')+'">'+(pl>=0?'+':'−')+money(Math.abs(pl))+'</b></div>';
+  FUND_DEFS.forEach(function(fn){
+    var box=document.querySelector('[data-fn="'+fn.id+'"]');if(!box)return;
+    var f=S.funds[fn.id],h=S.fundHold[fn.id],val=h?h.u*f.p:0,ipl=h?val-h.c:0;
+    var cEl=box.querySelector('.fn-chg');cEl.textContent='Bugün '+pct(f.dailyPct);cEl.className='fn-chg '+(f.dailyPct>=0?'up':'down');
+    box.querySelector('.fn-px').textContent=nf4.format(f.p)+' ₺';
+    var vEl=box.querySelector('.fn-val');
+    vEl.textContent=h?money(val)+' ('+(ipl>=0?'+':'−')+money(Math.abs(ipl))+')':'0,00 ₺';
+    vEl.className='fn-val '+(h?(ipl>=0?'up':'down'):'');
+  });
+}
+function tradeFund(id,amt,mode){
+  var f=S.funds[id],h=S.fundHold[id]||{u:0,c:0},val=h.u*f.p,tr=fundTax(id);
+  if(mode==='all'){
+    if(val<0.01)return toast('Bu fonda payın bulunmuyor.','bad');
+    var gain=val-h.c,tax=Math.max(0,gain)*tr,pl=gain-tax;
+    S.cash+=val-tax;S.fees+=tax;S.realized+=pl;S.trades++;delete S.fundHold[id];
+    playSfx(pl>=0?'win':'loss');toast(FUND_MAP[id].code+' fonu bozduruldu'+(tax>0?' · Stopaj '+money(tax):'')+' · Net K/Z '+(pl>=0?'+':'−')+money(Math.abs(pl)),pl>=0?'good':'bad');
+    checkAchievements();saveCurrentSlot();renderAll();return;
+  }
+  if(!(amt>0))return toast('Geçerli bir TL tutarı gir.','bad');
+  if(mode==='buy'){
+    if(amt>S.cash+0.01)return toast('Nakit bakiyen yetersiz.','bad');
+    amt=Math.min(amt,S.cash);
+    h.u+=amt/f.p;h.c+=amt;S.cash-=amt;S.trades++;S.fundHold[id]=h;
+    playSfx('buy');toast(money(amt)+' tutarında '+FUND_MAP[id].code+' fonu alındı.','good');
+  }else{
+    if(amt>val+0.01)return toast('Fonda bu kadar bakiyen yok.','bad');
+    amt=Math.min(amt,val);
+    var frac=amt/val,gain2=amt-h.c*frac,tax2=Math.max(0,gain2)*tr,pl2=gain2-tax2;
+    h.u*=1-frac;h.c*=1-frac;S.cash+=amt-tax2;S.fees+=tax2;S.realized+=pl2;S.trades++;
+    if(h.u*f.p<0.01)delete S.fundHold[id];
+    playSfx(pl2>=0?'win':'loss');toast(money(amt)+' tutarında '+FUND_MAP[id].code+' satıldı'+(tax2>0?' · Stopaj '+money(tax2):'')+'.','good');
+  }
+  checkAchievements();saveCurrentSlot();renderAll();
+}
+
+/* Portföy UI */
+function renderPortfolio(){
+  var total=nw(),pl=total-S.startCash;
+  drawChart($('#pfChart'),S.nw,S.startCash);
+  var sg=function(x){return(x>=0?'+':'−')+money(Math.abs(x))};
+  $('#stPL').textContent=sg(pl);$('#stPL').className=pl>=0?'up':'down';
+  $('#stReal').textContent=sg(S.realized);$('#stReal').className=S.realized>=0?'up':'down';
+  $('#stFee').textContent=money(S.fees);
+  $('#stTr').textContent=nf0.format(S.trades);
+
+  var bar=function(lbl,val){
+    var p=total>0?(val/total*100):0;
+    return'<div class="line"><span>'+lbl+'</span><b>'+money0(val)+' · %'+nf2.format(p)+'</b></div><div class="bar"><i style="width:'+Math.min(100,p).toFixed(1)+'%"></i></div>';
+  };
+  $('#alloc').innerHTML=
+    bar('Nakit (TL)',S.cash)+
+    bar('BIST Hisse Senetleri',stockValue())+
+    bar('Döviz & Kıymetli Madenler',fxValue('fx'))+
+    bar('Kripto Paralar',fxValue('crypto'))+
+    bar('Vadeli Mevduat & Kâr Payı',depositValue())+
+    bar('TEFAS Yatırım Fonları',fundValue());
+
+  var ids=Object.keys(S.hold);
+  $('#hold').innerHTML=ids.length?ids.map(function(id){
+    var h=S.hold[id],st=MAP[id],val=h.q*st.price,hpl=(st.price-h.c)*h.q;
+    return'<button type="button" class="hrow" data-id="'+id+'">'+
+      '<div class="line"><div style="display:flex;align-items:center;gap:10px"><div class="st-logo">'+getStockLogoSVG(id)+'</div><div><b>'+id+'</b><small>'+esc(DEF[id].name)+'</small></div></div>'+
+      '<b class="'+(hpl>=0?'up':'down')+'">'+sg(hpl)+'<br>'+pct((st.price/h.c-1)*100)+'</b></div>'+
+      '<div class="grid"><div class="line"><span>Lot</span><b>'+nf0.format(h.q)+'</b></div><div class="line"><span>Değer</span><b>'+money0(val)+'</b></div><div class="line"><span>Maliyet</span><b>'+nf2.format(h.c)+' ₺</b></div><div class="line"><span>Güncel</span><b>'+nf2.format(st.price)+' ₺</b></div></div>'+
+    '</button>';
+  }).join(''):'<div class="empty">Portföyünde henüz hisse senedi bulunmuyor.</div>';
+
+  $('#log').innerHTML=S.log.length?S.log.slice(0,25).map(function(l){
+    return'<div class="box"><div class="line"><b class="'+(l.side==='buy'?'up':'down')+'">'+(l.side==='buy'?'ALIŞ':'SATIŞ')+' · '+l.id+'</b><span>'+l.t+'</span></div>'+
+      '<div class="line"><span>'+nf0.format(l.q)+' Lot × '+nf2.format(l.px)+' ₺</span><b>'+money(l.q*l.px)+'</b></div></div>';
+  }).join(''):'<div class="empty">Henüz işlem geçmişin bulunmuyor.</div>';
+}
+
+/* Haberler UI */
+var newsFilter='all';
+function renderNews(){
+  var list=S.news.filter(function(n){return newsFilter==='all'||n.cat===newsFilter});
+  var tagMap={macro:'TCMB & Makro',world:'Dünya & FED',co:'Şirket & Sektör',crypto:'Kripto & Emtia'};
+  $('#news').innerHTML=list.length?list.map(function(n){
+    return'<article class="news-item">'+
+      '<div class="news-meta"><span class="tag '+(n.cat==='macro'?'gov':(n.cat==='crypto'?'crypto':''))+'">'+(tagMap[n.cat]||'Ekonomi')+'</span><span>'+esc(n.t)+'</span></div>'+
+      '<h4>'+esc(n.txt)+'</h4>'+
+      (n.id&&MAP[n.id]?'<button type="button" class="go" data-id="'+n.id+'">'+n.id+' Hisse Detayına Git →</button>':'')+
+    '</article>';
+  }).join(''):'<div class="empty">Bu kategoride henüz haber bulunmuyor.</div>';
+}
+
+/* 6. AYRI SEKMELER: KRİSTAL KÜRE, CANLI FON YÖNETİCİLERİ, VIP TERMİNAL, YAŞAM TARZI & BAŞARIMLAR */
+function getLeaderboard(){
+  var arr=(S.rivals||[]).map(function(r){return{name:r.name,tag:r.tag,nw:r.nw,isMe:false}});
+  arr.push({name:S.playerName+' (Sen)',tag:getRank(nw()),nw:nw(),isMe:true});
+  arr.sort(function(a,b){return b.nw-a.nw});
+  return arr;
+}
+function buyStoreItem(id){
+  var item=VIP_ITEMS.concat(LIFESTYLE_ITEMS).find(function(x){return x.id===id});
+  if(!item||hasItem(id))return;
+  if(S.cash<item.cost)return toast('Bu öğeyi satın almak için nakit bakiyen yetersiz.','bad');
+  S.cash-=item.cost;S.ownedItems[id]=1;
+  playSfx('win');toast('✨ Satın Alındı: '+item.name,'good');
+  checkAchievements();saveCurrentSlot();renderAll();
+}
+function renderCareerTab(){
+  var body=$('#careerBody');
+  if(ui.ctab==='crystal'){
+    var crCount=S.crystals||0;
+    var crVal=crCount*CRYSTAL_TL_VALUE;
+    var prop=S.lastProphecy;
+    var propHtml=prop
+      ?'<div class="orb-result">'+
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
+            '<span class="pill '+(prop.up?'up':'down')+'">'+(prop.up?'▲ YÜKSELİŞ KEHANETİ':'▼ DÜŞÜŞ KEHANETİ')+'</span>'+
+            '<span style="font-size:11px;color:var(--muted)">'+esc(prop.t)+'</span>'+
+          '</div>'+
+          '<div style="font-size:14px;font-weight:700;margin:4px 0">'+esc(prop.id)+' · '+esc(prop.name)+'</div>'+
+          '<div style="font-size:12px;color:var(--muted)">Son Dokunuş İkramiyesi: <b class="gold-txt">+'+money0(prop.prize)+'</b>'+(prop.bonusCrystal?' · <b class="purp-txt">+1 💎 Kristal</b>':'')+'</div>'+
+          '<button type="button" class="btn acc" data-id="'+prop.id+'" style="height:34px;font-size:12px;margin-top:8px;width:100%">'+prop.id+' Hissesine Git &amp; İşlem Yap →</button>'+
+        '</div>'
+      :'<div class="orb-result" style="color:var(--muted)">Günde bir kez Kristal Küre’ye dokunarak <b>500 ₺ ile 50.000 ₺</b> arasında nakit ikramiye kazan ve %65 isabetli bir borsa kehaneti al!</div>';
+
+    body.innerHTML=
+      '<div class="crystal-bar-wrap">'+
+        '<div>'+
+          '<div style="font:800 14px var(--f-display)">💎 Kristal Para Ödülü Kasası</div>'+
+          '<div style="font-size:12px;color:var(--muted)">Mevcut: <b class="purp-txt">'+nf0.format(crCount)+' Kristal</b> (1 💎 = '+money0(CRYSTAL_TL_VALUE)+')</div>'+
+        '</div>'+
+        '<button type="button" class="btn purp" id="btnRedeemCrystal" '+(crCount<=0?'disabled':'')+'>Bozdur (+'+money0(crVal)+')</button>'+
+      '</div>'+
+      '<div class="crystal-hub">'+
+        '<div>'+
+          '<div style="font:800 18px var(--f-display)">🔮 Sihirli Borsa Kristal Küresi</div>'+
+          '<div style="font-size:12px;color:var(--muted);margin-top:3px">Oyun gününde bir kez dokunabilirsin: 50.000 ₺’ye kadar ikramiye, kristal şansı ve %65 isabetli borsa kehaneti</div>'+
+        '</div>'+
+        '<button type="button" class="orb-btn" id="crystalOrbBtn" aria-label="Kristal Küreye Dokun"'+(S.orbDay===S.day?' style="filter:grayscale(.7) brightness(.7)"':'')+'>'+
+          '<span class="orb-ring"></span>'+
+          '<span style="font-size:44px;filter:drop-shadow(0 4px 12px rgba(0,0,0,0.4))">🔮</span>'+
+        '</button>'+
+        '<div style="font:700 12px var(--f-mono);color:var(--purple)">'+(S.orbDay===S.day?'BUGÜNKÜ HAKKIN KULLANILDI · YENİ GÜNÜ BEKLE':'KÜREYE DOKUN VE ŞANSINI DENE')+'</div>'+
+        propHtml+
+        '<div style="display:flex;gap:16px;font-size:12px;color:var(--muted)">'+
+          '<span>Toplam Dokunuş: <b>'+nf0.format(S.orbTouches||0)+'</b></span>'+
+          '<span>Kazanılan İkramiye: <b class="gold-txt">'+money0(S.orbTotalWon||0)+'</b></span>'+
+        '</div>'+
+      '</div>';
+  }else if(ui.ctab==='managers'){
+    var lb=getLeaderboard();
+    body.innerHTML='<div class="box" style="margin-bottom:10px"><div class="line"><span>Piyasa Fon Yöneticileri Sıralaması</span><b class="acc-txt">Canlı Rekabet</b></div><div style="font-size:12px;color:var(--muted)">Türkiye’nin önde gelen portföy yöneticileriyle net varlık sıralamasında yarış.</div></div>'+
+      lb.map(function(x,i){
+        return'<div class="rival-row '+(x.isMe?'me':'')+'">'+
+          '<div style="display:flex;align-items:center;gap:10px"><div class="rival-rank">'+(i+1)+'</div><div><b style="display:block;font-size:14px">'+esc(x.name)+'</b><small style="font-size:11px;color:var(--muted)">'+esc(x.tag)+'</small></div></div>'+
+          '<b class="mono" style="font-size:14px">'+money0(x.nw)+'</b>'+
+        '</div>';
+      }).join('');
+  }else if(ui.ctab==='vip'){
+    body.innerHTML='<div class="box" style="margin-bottom:10px"><div class="line"><span>Aktif BIST Komisyon Oranın</span><b class="up">%'+nf2.format(feeRate()*100)+'</b></div></div>'+
+      '<div class="shop-grid">'+VIP_ITEMS.map(function(it){
+        var own=hasItem(it.id);
+        return'<div class="shop-card '+(own?'owned':'')+'">'+
+          '<div><span class="shop-cat">'+it.catName+'</span><div class="line"><b>'+esc(it.name)+'</b>'+(own?'<span class="pill up">AKTİF</span>':'<span class="pill gold">'+money0(it.cost)+'</span>')+'</div>'+
+          '<div style="font-size:12px;color:var(--muted);margin-top:5px">'+esc(it.desc)+'</div></div>'+
+          (own?'<div class="up" style="font:700 12px var(--f-mono)">Ayrıcalık Aktif ✓</div>':'<button type="button" class="btn acc" data-buyitem="'+it.id+'" '+(S.cash<it.cost?'disabled':'')+'>Satın Al ('+money0(it.cost)+')</button>')+
+        '</div>';
+      }).join('')+'</div>';
+  }else if(ui.ctab==='lifestyle'){
+    body.innerHTML='<div class="box" style="margin-bottom:10px"><div class="line"><span>Günlük Pasif Yaşam Tarzı Geliri</span><b class="gold-txt">+'+money0(dailyPassive())+' / gün</b></div></div>'+
+      '<div class="shop-grid">'+LIFESTYLE_ITEMS.map(function(it){
+        var own=hasItem(it.id);
+        return'<div class="shop-card '+(own?'owned':'')+'">'+
+          '<div><span class="shop-cat">'+it.catName+'</span><div class="line"><b>'+esc(it.name)+'</b>'+(own?'<span class="pill up">SAHİPSİN</span>':'<span class="pill gold">'+money0(it.cost)+'</span>')+'</div>'+
+          '<div style="font-size:12px;color:var(--muted);margin-top:5px">'+esc(it.desc)+'</div></div>'+
+          (own?'<div class="up" style="font:700 12px var(--f-mono)">Günlük Getiri: +'+money0(it.passive)+'</div>':'<button type="button" class="btn gold" data-buyitem="'+it.id+'" '+(S.cash<it.cost?'disabled':'')+'>Satın Al ('+money0(it.cost)+')</button>')+
+        '</div>';
+      }).join('')+'</div>';
+  }else{
+    var unl=Object.keys(S.ach||{}).length;
+    body.innerHTML='<div class="box" style="margin-bottom:10px"><div class="line"><span>Kazanılan Başarımlar (Her biri +2 💎 Kristal verir)</span><b>'+unl+' / '+ACH_DEFS.length+'</b></div></div>'+
+      '<div class="ach-grid">'+ACH_DEFS.map(function(a){
+        var ok=!!S.ach[a.id];
+        return'<div class="ach '+(ok?'unlocked':'')+'"><b>'+(ok?'🏆 ':'🔒 ')+esc(a.title)+'</b><small>'+esc(a.desc)+'</small></div>';
+      }).join('')+'</div>';
+  }
+}
+
+/* ---------- 3. HİSSE DETAY & AL/SAT PENCERESİ ---------- */
+function openStockSheet(id){
+  ui.sheet=id;ui.mode='buy';
+  var st=MAP[id],d=DEF[id];
+  $('#shLogo').innerHTML=getStockLogoSVG(id);
+  $('#shId').textContent=id+' · '+d.name;
+  $('#shName').textContent='Sektör: '+d.sector+' · BIST Yıldız Pazar';
+  $('#amt').value='';
+  $('#qty').value='10';
+  $('#sheet').hidden=false;
+  document.body.classList.add('lock');
+  playSfx('tap');
+  renderSheet();
+}
+function closeStockSheet(){
+  ui.sheet=null;$('#sheet').hidden=true;document.body.classList.remove('lock');
+}
+function renderSheet(){
+  if(!ui.sheet)return;
+  var id=ui.sheet,st=MAP[id],d=DEF[id],c=dayChg(st),h=S.hold[id];
+  $('#shPrice').textContent=money(st.price);
+  var ce=$('#shChg');ce.textContent=pct(c);ce.className='pill '+(c>=0?'up':'down');
+  var targetPx=r2(d.px*1.24);
+  $('#shTarget').textContent=hasItem('vip_depth')?('Analist Hedef: '+money(targetPx)):'Analist Hedefi (VIP)';
+  drawChart($('#shChart'),st.hist.concat(st.price),st.ref);
+  $('#shOpen').textContent=money(st.open);
+  $('#shRef').textContent=money(st.ref);
+  $('#shFK').textContent=nf2.format(d.fk)+'x';
+  $('#shLo').textContent=money(st.lo);
+  $('#shHi').textContent=money(st.hi);
+  $('#shCash').textContent=money0(S.cash);
+  $('#shPos').textContent=h?('Portföyünde '+nf0.format(h.q)+' Lot var · Ort. Maliyet: '+money(h.c)+' · K/Z: '+pct((st.price/h.c-1)*100)):'Portföyünde bu hisseden bulunmuyor.';
+
+  document.querySelectorAll('#shMode button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===ui.mode))});
+  var q=Math.max(1,Math.floor(Number($('#qty').value)||1));
+  var val=q*st.price,fee=val*feeRate();
+  var btn=$('#shGo');
+  btn.className='go-btn '+ui.mode;
+  if(ui.mode==='buy'){
+    btn.textContent=nf0.format(q)+' Lot '+id+' Satın Al';
+    btn.disabled=(val+fee>S.cash+0.01);
+    $('#shSum').innerHTML='İşlem Tutarı: <b>'+money(val)+'</b> · Komisyon: <b>'+money(fee)+'</b> · Toplam: <b>'+money(val+fee)+'</b>';
+  }else{
+    btn.textContent=nf0.format(q)+' Lot '+id+' Sat';
+    btn.disabled=(!h||q>h.q);
+    $('#shSum').innerHTML='Satış Tutarı: <b>'+money(val)+'</b> · Komisyon: <b>'+money(fee)+'</b> · Net Ele Geçen: <b>'+money(Math.max(0,val-fee))+'</b>';
+  }
+}
+
+function executeStockTrade(){
+  var id=ui.sheet,st=MAP[id],q=Math.max(1,Math.floor(Number($('#qty').value)||0));
+  if(!(q>=1))return;
+  var val=q*st.price,fee=val*feeRate();
+  if(ui.mode==='buy'){
+    if(val+fee>S.cash+0.01)return toast('Nakit bakiyen yetersiz.','bad');
+    S.cash-=(val+fee);S.fees+=fee;S.trades++;
+    var h=S.hold[id]||{q:0,c:0};
+    h.c=(h.q*h.c+val)/(h.q+q);h.q+=q;S.hold[id]=h;
+    S.log.unshift({side:'buy',id:id,q:q,px:st.price,t:'Gün '+S.day+' · '+timeStr()});
+    playSfx('buy');toast(nf0.format(q)+' Lot '+id+' alındı!','good');
+  }else{
+    var h2=S.hold[id];
+    if(!h2||q>h2.q)return toast('Elindeki lot miktarından fazla satamazsın.','bad');
+    var pl=(st.price-h2.c)*q-fee;
+    S.cash+=(val-fee);S.fees+=fee;S.trades++;S.realized+=pl;
+    h2.q-=q;if(h2.q<=0)delete S.hold[id];
+    S.log.unshift({side:'sell',id:id,q:q,px:st.price,t:'Gün '+S.day+' · '+timeStr()});
+    playSfx(pl>=0?'win':'loss');toast(nf0.format(q)+' Lot '+id+' satıldı · K/Z '+(pl>=0?'+':'−')+money(Math.abs(pl)),pl>=0?'good':'bad');
+  }
+  checkAchievements();saveCurrentSlot();closeStockSheet();renderAll();
+}
+
+function toast(txt,kind){
+  var box=$('#toasts'),el=document.createElement('div');
+  el.className='toast '+(kind||'');el.textContent=txt;
+  box.appendChild(el);
+  while(box.children.length>3)box.firstChild.remove();
+  setTimeout(function(){el.remove()},3800);
+}
+
+var TAB_ORDER=['market','fx','funds','pf','news','career'];
+function updateNavCapsule(){
+  var idx=TAB_ORDER.indexOf(ui.tab);
+  var cap=$('#navCapsule');
+  if(cap&&idx>=0){
+    cap.style.transform='translateX(calc('+idx+' * (100% + 3px)))';
+  }
+}
+function setTab(t){
+  ui.tab=t;
+  TAB_ORDER.forEach(function(k){$('#pane-'+k).hidden=(k!==t)});
+  document.querySelectorAll('.nav button').forEach(function(b){
+    if(b.dataset.tab===t)b.setAttribute('aria-current','page');
+    else b.removeAttribute('aria-current');
+  });
+  updateNavCapsule();
+  if(t==='news')S.unseen=0;
+  renderAll();
+  window.scrollTo(0,0);
+}
+
+function renderAll(){
+  if(!S)return;
+  renderHeader();
+  if(ui.tab==='market')renderMarket();
+  else if(ui.tab==='fx')renderFx();
+  else if(ui.tab==='funds')renderFunds();
+  else if(ui.tab==='pf')renderPortfolio();
+  else if(ui.tab==='news')renderNews();
+  else if(ui.tab==='career')renderCareerTab();
+  if(ui.sheet)renderSheet();
+}
+
+/* ---------- OLAY DİNLEYİCİLERİ ---------- */
+document.addEventListener('click',function(e){
+  var t=e.target.closest('button,[data-close]');if(!t)return;
+
+  /* Başlangıç Menüsü Slotları */
+  if(t.dataset.newslot){startSlot(Number(t.dataset.newslot),true);return}
+  if(t.dataset.loadslot){startSlot(Number(t.dataset.loadslot),false);return}
+  if(t.dataset.delslot){
+    var sn=t.dataset.delslot;
+    localStorage.removeItem(SLOT_PREFIX+sn);
+    toast('Kayıt Bölümü '+sn+' silindi.','warn');
+    renderStartScreen();return;
+  }
+
+  /* Ayarlar & Temalar & Gece/Gündüz */
+  if(t.id==='btnSettings'||t.id==='btnStartSettings'){
+    $('#inGameSlotActions').hidden=!S;
+    if(S){
+      document.querySelectorAll('#setSpeedBtns button').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.sp)===S.speed))});
+    }
+    if(activeSlot)$('#bkSlot').value=String(activeSlot);
+    $('#settingsModal').hidden=false;playSfx('tap');return;
+  }
+  if(t.id==='settingsClose'||t.id==='settingsBack'){$('#settingsModal').hidden=true;return}
+  if(t.id==='swLightMode'){PREFS.light=!PREFS.light;applyPrefs();savePrefs();playSfx('tap');if(S)renderAll();return}
+  if(t.id==='swSound'){PREFS.sound=!PREFS.sound;applyPrefs();savePrefs();if(PREFS.sound)playSfx('win');return}
+  if(t.dataset.th){PREFS.theme=t.dataset.th;applyPrefs();savePrefs();playSfx('tap');if(S)renderAll();return}
+  if(t.dataset.sp!=null&&S){
+    S.speed=Number(t.dataset.sp);
+    document.querySelectorAll('#setSpeedBtns button').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.sp)===S.speed))});
+    renderHeader();return;
+  }
+  if(t.id==='btnManualSave'){saveCurrentSlot();toast('Oyun Kayıt Bölümü '+activeSlot+' üzerine kaydedildi!','good');return}
+  if(t.id==='btnBackToMenu'){returnToStartMenu();return}
+
+  /* Yedekle / Geri Yükle */
+  if(t.id==='bkExport'){
+    var bn=Number($('#bkSlot').value)||1;
+    if(S&&activeSlot===bn)saveCurrentSlot();
+    var bd=getSlotData(bn);
+    if(!bd){toast('Kayıt Bölümü '+bn+' boş.','bad');return}
+    $('#bkText').value=JSON.stringify(bd);
+    toast('Yedek hazır. "Kopyala" ile panoya al ve güvenli bir yere yapıştır.','good');return;
+  }
+  if(t.id==='bkCopy'){
+    var btxt=$('#bkText').value;
+    if(!btxt){toast('Önce dışa aktar.','bad');return}
+    var bta=$('#bkText');bta.focus();bta.select();
+    var bok=false;try{bok=document.execCommand('copy')}catch(err){}
+    if(!bok&&navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(btxt).then(function(){toast('Panoya kopyalandı.','good')},function(){toast('Kopyalanamadı; metni elle seçip kopyala.','bad')});
+      return;
+    }
+    toast(bok?'Panoya kopyalandı.':'Kopyalanamadı; metni elle seçip kopyala.',bok?'good':'bad');return;
+  }
+  if(t.id==='bkImport'){
+    var in2=Number($('#bkSlot').value)||1,raw=$('#bkText').value.trim(),obj=null;
+    if(!raw){toast('Yedek metnini kutuya yapıştır.','bad');return}
+    try{obj=JSON.parse(raw)}catch(err){toast('Geçersiz yedek metni.','bad');return}
+    if(!obj||typeof obj.cash!=='number'||!Array.isArray(obj.stocks)||obj.stocks.length!==STOCK_DEFS.length||!obj.fx||!obj.hold){toast('Bu bir Borsa İstanbul Pro yedeği değil.','bad');return}
+    if(S&&activeSlot===in2){toast('Aktif slota yükleyemezsin. Önce menüye dön veya başka slot seç.','warn');return}
+    if(getSlotData(in2)&&!confirm('Kayıt Bölümü '+in2+' üzerine yazılsın mı?'))return;
+    obj.slot=in2;
+    try{localStorage.setItem(SLOT_PREFIX+in2,JSON.stringify(obj))}catch(err){toast('Kayıt yazılamadı.','bad');return}
+    renderStartScreen();toast('Yedek Kayıt Bölümü '+in2+' slotuna yüklendi.','good');return;
+  }
+
+  /* Kristal Küre & Kristal Para Ödülü */
+  if(t.id==='crystalOrbBtn'){touchCrystalOrb();return}
+  if(t.id==='btnRedeemCrystal'){redeemCrystals();return}
+
+  /* Üst Kontroller & Alt Sekmeler */
+  if(t.id==='btnPause'&&S){S.speed=S.speed===0?1:0;renderHeader();return}
+  if(t.id==='btnSpeed'&&S){S.speed=S.speed===1?2:(S.speed===2?5:1);renderHeader();return}
+  if(t.dataset.tab){playSfx('tap');setTab(t.dataset.tab);return}
+  if(t.dataset.ctab){
+    ui.ctab=t.dataset.ctab;
+    document.querySelectorAll('#careerSubTabs button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.ctab===ui.ctab))});
+    playSfx('tap');renderCareerTab();return;
+  }
+
+  /* Piyasa Filtreleri */
+  if(t.dataset.ix){
+    mapIx=Number(t.dataset.ix);
+    document.querySelectorAll('#idxs button').forEach(function(b){b.setAttribute('aria-pressed',String(Number(b.dataset.ix)===mapIx))});
+    renderMarket();return;
+  }
+  if(t.dataset.s){
+    sortBy=t.dataset.s;
+    document.querySelectorAll('#sorts button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.s===sortBy))});
+    renderMarket();return;
+  }
+
+  /* Döviz / Maden / Kripto İşlemleri */
+  if(t.dataset.fxa){
+    var card=t.closest('[data-fx]'),inp=card.querySelector('input');
+    tradeFx(card.dataset.fx,Number(inp.value),t.dataset.fxa);
+    inp.value='';return;
+  }
+
+  /* Vadeli Mevduat & Katılım Kâr Payı İşlemleri */
+  if(t.dataset.bkday){
+    var bcard=t.closest('[data-bank]');
+    bcard.querySelector('.bk-days').value=t.dataset.bkday;
+    renderDeposits();return;
+  }
+  if(t.dataset.bkopen){
+    openDepositAccount(t.dataset.bkopen);return;
+  }
+  if(t.dataset.bkbreak!=null){
+    breakDepositAccount(Number(t.dataset.bkbreak));return;
+  }
+
+  /* Yatırım Fonları İşlemleri */
+  if(t.dataset.fna){
+    var fbox=t.closest('[data-fn]'),finp=fbox.querySelector('input');
+    tradeFund(fbox.dataset.fn,Number(finp.value),t.dataset.fna);
+    finp.value='';return;
+  }
+
+  /* VIP & Yaşam Tarzı Mağazası */
+  if(t.dataset.buyitem){buyStoreItem(t.dataset.buyitem);return}
+
+  /* Haber Filtreleri */
+  if(t.dataset.f){
+    newsFilter=t.dataset.f;
+    document.querySelectorAll('#filters button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.f===newsFilter))});
+    renderNews();return;
+  }
+
+  /* Hisse Detay Penceresi */
+  if(t.dataset.id){openStockSheet(t.dataset.id);return}
+  if(t.hasAttribute('data-close')){closeStockSheet();return}
+  if(t.dataset.mode){ui.mode=t.dataset.mode;renderSheet();return}
+  if(t.id==='qMinus'||t.id==='qPlus'){
+    var curQ=Math.max(1,Math.floor(Number($('#qty').value)||1));
+    $('#qty').value=String(Math.max(1,curQ+(t.id==='qPlus'?1:-1)));
+    $('#amt').value='';renderSheet();return;
+  }
+  if(t.dataset.p){
+    var st=MAP[ui.sheet],p=Number(t.dataset.p);
+    var maxQ=ui.mode==='buy'?Math.floor(S.cash/(st.price*(1+feeRate()))):(S.hold[ui.sheet]?S.hold[ui.sheet].q:0);
+    $('#qty').value=String(Math.max(1,Math.floor(maxQ*p)));
+    $('#amt').value='';renderSheet();return;
+  }
+  if(t.id==='shGo'){executeStockTrade();return}
+});
+
+$('#q').addEventListener('input',renderMarket);
+document.addEventListener('input',function(e){
+  if(e.target&&(e.target.classList.contains('bk-days')||e.target.classList.contains('bk-amt'))){
+    if(e.target.classList.contains('bk-days')){
+      var v=Math.floor(Number(e.target.value));
+      if(v>32)e.target.value='32';
+      if(v<0)e.target.value='1';
+    }
+    renderDeposits();
+  }
+});
+$('#qty').addEventListener('input',function(){$('#amt').value='';renderSheet()});
+$('#amt').addEventListener('input',function(){
+  if(!ui.sheet)return;
+  var v=Number($('#amt').value),st=MAP[ui.sheet];
+  if(v>0)$('#qty').value=String(Math.max(1,Math.floor(v/(st.price*(1+feeRate())))));
+  renderSheet();
+});
+window.addEventListener('resize',function(){if(S&&ui.tab==='market')renderMap()});
+
+/* Arka plana geçince kaydet ve duraklat, dönünce devam et */
+var _bgSpeed=null;
+document.addEventListener('visibilitychange',function(){
+  if(!S)return;
+  if(document.hidden){
+    saveCurrentSlot();
+    if(S.speed>0){_bgSpeed=S.speed;S.speed=0}
+  }else if(_bgSpeed){
+    S.speed=_bgSpeed;_bgSpeed=null;renderAll();
+  }
+});
+window.addEventListener('pagehide',function(){
+  if(!S)return;
+  if(_bgSpeed){var cur=S.speed;S.speed=_bgSpeed;saveCurrentSlot();S.speed=cur}else saveCurrentSlot();
+});
+
+/* Başlat */
+loadPrefs();
+applyPrefs();
+renderStartScreen();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&location.hostname!=='localhost'&&!window.Capacitor){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+</body>
+</html>
