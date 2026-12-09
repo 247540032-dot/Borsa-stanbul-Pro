@@ -1,0 +1,53 @@
+name: APK Olustur
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Bagimliliklari kur
+        run: npm install
+
+      - name: Web dosyalarini www klasorune kopyala
+        run: |
+          mkdir -p www
+          cp index.html manifest.json sw.js icon-192.png icon-512.png icon-maskable-512.png www/
+
+      - name: Android projesini olustur
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Uygulama ikonunu olustur (basarisiz olursa varsayilan ikon kalir)
+        continue-on-error: true
+        run: |
+          mkdir -p assets
+          cp icon-1024.png assets/icon-only.png
+          npx --yes @capacitor/assets generate --android --iconBackgroundColor '#0D172A' --iconBackgroundColorDark '#0D172A' --splashBackgroundColor '#060A12' --splashBackgroundColorDark '#060A12'
+
+      - name: Debug APK derle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: APK dosyasini yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: BorsaIstanbulPro-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
